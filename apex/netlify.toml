@@ -1,0 +1,9 @@
+# The apex site (arcana.land). Netlify base directory is "apex".
+[build]
+  publish = "site"
+  command = "lefthook run publishable --job apex --no-auto-install --no-tty && zensical build"
+  ignore = 'test "$CACHED_COMMIT_REF" != "$COMMIT_REF" && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../lefthook.yml ../scripts'
+
+[build.environment]
+  # Netlify installs requirements.txt (zensical, lefthook) with this Python.
+  PYTHON_VERSION = "3.13"
