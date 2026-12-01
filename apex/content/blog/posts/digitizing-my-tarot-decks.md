@@ -6,9 +6,9 @@ date: "2026-11-29"
 
 <video src="./reading.webm" autoplay loop></video>
 
-I became interested in the fascinating world of tarot after playing an embarrassing amount of Balatro on my Steam Deck and wondering what those strange mystical cards in the game actually were. After purchasing my first tarot deck out of curiosity, I became hooked and have since amassed a healthy collection of personal decks that I enjoy sifting through and admiring their beautiful and mesmerizing artwork.
+I became interested in the fascinating world of tarot after playing an embarrassing amount of Balatro on my Steam Deck and wondering what those strange mystical cards in the game actually were. After purchasing my first tarot deck out of curiosity, I became hooked and have since amassed a healthy collection of personal decks. I enjoy sifting through the cards and admiring their beautiful and mesmerizing artwork.
 
-I wanted to compare the artwork across my decks and wondered how difficult it would be to create a desktop application that would allow me to view my tarot cards on the computer. That thought spawned the [Arcana Land](https://arcana.land) project and the [Tarot Canvas](https://flathub.org/en/apps/land.arcana.TarotCanvas) desktop application for Linux.
+Being a software developer, I wondered how difficult it would be to create a desktop application that would allow me to digitize my growing pile of tarot decks. That thought spawned the [Arcana Land](https://arcana.land) project and the [Tarot Canvas](https://flathub.org/en/apps/land.arcana.TarotCanvas) desktop application for Linux.
 
 ## From Card To Image
 
@@ -18,7 +18,7 @@ Before I could start scanning cards, I needed to first design the file format an
 
 Once I had the file format worked out, I started "scanning" individual cards by taking pictures of them with my iPhone and manually cropping them, which was obviously tedious and error-prone. So I pivoted into developing a a Python command-line tool named [deckle](https://github.com/arcanaland/deckle) that would help me automate this a bit.
 
-First, I created a 3D-printed jig that would be used while scanning, which would help identify the cards within the scanned images. Once the jig and scanner are set up, then the command-line tool drives a workflow that is simple and almost meditative:
+First, I created a 3D-printed jig that would be used while scanning, which would help identify the cards within the scanned images. With the jig and scanner set up, the command-line tool drives a workflow that is simple and almost meditative:
 
 1. Place 4 cards into the jig on the scanner and run `deckle scan`
 2. Once scanned, the tool uses OpenCV to find and extract the 4 cards in the image
@@ -26,7 +26,7 @@ First, I created a 3D-printed jig that would be used while scanning, which would
 
 #### Organizing Images
 
-With individual cards as raw images in a pile on disk, I need to organize them into the format described in the specification. The solution I arrived at is to open the folder of images in KDE's image viewer Gwenview and to assign each image a label in its [XDG User-Comment extended attribute](https://wiki.freedesktop.org/CommonExtendedAttributes) that corresponds to the shown card. For example, on a scan of the <span class="card">![](../../assets/cards/rider-waite-smith/major_arcana.08.webp){ .card-icon } Strength</span> card, I'd write the label `major_arcana.08` in Gwenview and for  the <span class="card">![](../../assets/cards/rider-waite-smith/minor_arcana.cups.eight.webp){ .card-icon } Eight of Cups</span>, I would write `minor_arcana.cups.eight`. 
+With individual cards as raw images in a folder, I needed to organize them into the format described in the specification. The solution I arrived at was to open the folder of images in KDE's image viewer Gwenview and assign each image a label in its [XDG User-Comment extended attribute](https://wiki.freedesktop.org/CommonExtendedAttributes) that corresponds to the shown card. For example, on a scan of the <span class="card">![](../../assets/cards/rider-waite-smith/major_arcana.08.webp){ .card-icon } Strength</span> card, I'd write the label `major_arcana.08` in Gwenview and for  the <span class="card">![](../../assets/cards/rider-waite-smith/minor_arcana.cups.eight.webp){ .card-icon } Eight of Cups</span>, I would write `minor_arcana.cups.eight`. 
 
 Lastly, a final pass of the command-line tool reorganizes images based on their label and outputs them into a structured format to my `~/.local/share/tarot` library. 
 
@@ -79,16 +79,34 @@ Lastly, a final pass of the command-line tool reorganizes images based on their 
 
 ## Tarot Canvas
 
-After scanning my tarot decks into images on my computer, it would be nice be able to view them in something besides a file browser. So I created the desktop app [Tarot Canvas](https://flathub.org/en/apps/land.arcana.TarotCanvas) that has evolved into more than just a tarot deck viewer.
+After scanning my tarot decks into images on my computer, it would be nice be able to view them in something besides a file browser. So I created the desktop app [Tarot Canvas](https://flathub.org/en/apps/land.arcana.TarotCanvas) that has evolved into comprehensive application for viewing, reading and studying tarot.
 
-![A screenshot of the This Might Hurt Tarot deck in Tarot Canvas](./this-might-hurt.webp)
+![A screenshot of the This Might Hurt Tarot deck in Tarot Canvas](./digitizing/deck-view.webp)
+
+Not only does it let you view your own tarot cards (as well as cards from freely licensed decks), it also acts as an encyclopedia for tarot card meanings from so-called [esoterica packs](https://github.com/arcanaland/esoterica/releases/tag/mcelroy%2Fv1.2). These are TOML files that define card meanings and act as a standardized way for users to encode interpretations from various authors.
+
+There are few texts describing tarot card meanings that are both permissively licensed and drafted in the last fifty years. Thankfully, the author [Mark McElroy](https://markmcelroy.com/) released his book of card meanings under the Uncopyright license in 2014, allowing me to package it for users of Tarot Canvas out of the box.
+
+
+![A screenshot of the card meanings for The Star](./digitizing/esoterica-view.webp)
+
+
+Finally, another major feature is the ability to create custom tarot spreads in the application, which is saved as yet another TOML file. With these spreads, you can perform a reading from any one of your tarot decks by pulling cards at random into the slots of the custom spread.
+
+![A screenshot of the Celtic Cross spread](./digitizing/spreads.webp)
+
 
 
 
 
 ## Future Direction
 
-macOS and Windows
+Arcana Land's goal is to make open standards for digital tarot and to make tarot accessible, open and free.
+
+My hope is that other developers who wish to incorporate tarot into their own applications can use these file formats for tarot decks, spreads and card meanings.
+To that end, I created a Python library [arcana-tarot](https://pypi.org/project/arcana-tarot/) to read these files, which uses a backend C++ library [libarcana](https://github.com/arcanaland/libarcana). Feel free to kick the tires a bit, but do keep in mind that the API will be unstable before a full 1.0 release.
+
+Finally, I have plans for releasing the app on macOS and Windows, since I have a hunch that the Venn diagram of tarot enthusiasts and Linux users is quite small. So stay on the lookout for that one.
 
 
 

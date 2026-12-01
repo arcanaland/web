@@ -3,21 +3,32 @@ site_name = "Arcana Land"
 site_description = "News from Arcana Land, an open-source project for exploring digital tarot decks."
 site_url = "https://arcana.land/"
 docs_dir = "content"
-extra_css = ["stylesheets/extra.css"]
-extra_javascript = ["javascripts/card-peek.js"]
+extra_css = [
+  "look/fonts.css",
+  "look/tokens.css",
+  "look/footer.css",
+  "look/zensical.css",
+  "look/card.css",
+]
+extra_javascript = ["look/card-peek.js"]
 
 [project.theme]
 logo = "assets/logo.svg"
 favicon = "assets/favicon.png"
 custom_dir = "overrides"
+font = false
 
 [[project.theme.palette]]
 scheme = "slate"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "switch to light mode"
 
 [[project.theme.palette]]
 scheme = "default"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun"
 toggle.name = "switch to dark mode"
 

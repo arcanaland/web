@@ -8,11 +8,13 @@ check:
 # Serve arcana.land
 [working-directory: 'apex']
 serve:
+    ../scripts/look apex
     uv run --with-requirements requirements.txt zensical serve
 
 # Run zensical for arcana.land (just apex serve)
 [working-directory: 'apex']
 apex *args:
+    ../scripts/look apex
     uv run --with-requirements requirements.txt zensical {{args}}
 
 # Run zensical (just docs serve)

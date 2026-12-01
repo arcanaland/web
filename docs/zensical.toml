@@ -8,9 +8,9 @@ extra_css = [
   "look/tokens.css",
   "look/footer.css",
   "look/zensical.css",
-  "stylesheets/extra.css",
+  "look/card.css",
 ]
-extra_javascript = ["javascripts/card-peek.js"]
+extra_javascript = ["look/card-peek.js"]
 nav = [
   { "Tarot Canvas" = [
     "tarot-canvas/index.md",

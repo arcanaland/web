@@ -29,7 +29,18 @@ function addCardPeeks() {
     }
     card.append(name);
     card.tabIndex = 0;
+    card.addEventListener("mouseenter", () => placePeek(card));
+    card.addEventListener("focus", () => placePeek(card));
   }
+}
+
+// The peek opens above the name, unless that would put it under the sticky header
+// (or off the top of the window); then it opens below.
+function placePeek(card) {
+  const em = parseFloat(getComputedStyle(card).fontSize);
+  const header = document.querySelector(".md-header");
+  const top = header ? header.getBoundingClientRect().bottom : 0;
+  card.classList.toggle("peek-below", card.getBoundingClientRect().top - 11.5 * em < top);
 }
 
 if (window.document$) {

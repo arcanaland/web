@@ -9,3 +9,7 @@ crop = "275x275+18+155"
 [rider-waite-smith."minor_arcana.cups.eight"]
 src = "h1200/minor_arcana/cups/eight.jpg"
 crop = "200x200+53+166"
+
+[rider-waite-smith."major_arcana.16"]
+src = "h1200/major_arcana/16.jpg"
+crop = "498x498+85+0"
