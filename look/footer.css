@@ -1,0 +1,62 @@
+/* The network footer (footer.html). Sizes are px so it renders the same under
+   Zensical's 125% root and the decks site's 100%. */
+footer.net {
+  margin-top: 64px;
+  border-top: 1px solid var(--rule);
+  padding: 32px 0 56px;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+footer.net .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px 56px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+footer.net .logo {
+  color: var(--fg);
+  font: 600 18px var(--logo-font);
+  font-synthesis: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+footer.net .netlinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+}
+
+footer.net .netlinks a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--fg);
+  text-decoration: none;
+  font: 15px/1.3 var(--ui-font);
+}
+
+footer.net .netlinks a:hover .fl {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+footer.net .fl {
+  font-weight: 600;
+}
+
+footer.net .fd {
+  font: 12.5px var(--mono-font);
+  color: var(--muted);
+}
+
+footer.net a:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+  border-radius: 3px;
+}

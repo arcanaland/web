@@ -6,8 +6,8 @@ pre-commit:
 publishable:
   jobs:
     - name: apex
-      glob: "apex/**"
+      glob: ["apex/**", "look/**"]
       run: scripts/slop-guard {all_files} && scripts/no-clankertext {all_files}
     - name: docs
-      glob: "docs/**"
+      glob: ["docs/**", "look/**"]
       run: scripts/slop-guard {all_files} && scripts/no-clankertext {all_files}

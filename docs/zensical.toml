@@ -3,7 +3,13 @@ site_name = "Arcana Land"
 site_description = "Documentation for Tarot Canvas and Arcana Land"
 site_url = "https://docs.arcana.land/"
 docs_dir = "content"
-extra_css = ["stylesheets/extra.css"]
+extra_css = [
+  "look/fonts.css",
+  "look/tokens.css",
+  "look/footer.css",
+  "look/zensical.css",
+  "stylesheets/extra.css",
+]
 extra_javascript = ["javascripts/card-peek.js"]
 nav = [
   { "Tarot Canvas" = [
@@ -14,15 +20,21 @@ nav = [
 ]
 
 [project.theme]
+custom_dir = "overrides"
+font = false
 logo = "assets/logo.svg"
 favicon = "assets/favicon.png"
 
 [[project.theme.palette]]
 scheme = "slate"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "switch to light mode"
 
 [[project.theme.palette]]
 scheme = "default"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun"
 toggle.name = "switch to dark mode"
