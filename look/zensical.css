@@ -1,0 +1,81 @@
+/* Maps tokens.css onto Zensical's theme variables. Both palettes in zensical.toml are
+   primary = "custom", accent = "custom", so nothing else sets these. */
+:root {
+  --md-text-font: "Source Sans 3";
+  --md-code-font: "Source Code Pro";
+}
+
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: var(--bg);
+  --md-default-bg-color--light: color-mix(in srgb, var(--bg) 54%, transparent);
+  --md-default-bg-color--lighter: color-mix(in srgb, var(--bg) 26%, transparent);
+  --md-default-bg-color--lightest: color-mix(in srgb, var(--bg) 7%, transparent);
+  --md-default-fg-color: var(--fg);
+  --md-default-fg-color--light: var(--muted);
+  --md-default-fg-color--lighter: color-mix(in srgb, var(--fg) 32%, transparent);
+  --md-default-fg-color--lightest: var(--rule);
+
+  --md-primary-fg-color: var(--fg);
+  --md-primary-fg-color--light: var(--muted);
+  --md-primary-fg-color--dark: var(--fg);
+  --md-primary-bg-color: var(--bg);
+  --md-primary-bg-color--light: color-mix(in srgb, var(--bg) 70%, transparent);
+  --md-accent-fg-color: var(--fg);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--fg) 10%, transparent);
+  --md-accent-bg-color: var(--bg);
+  --md-accent-bg-color--light: color-mix(in srgb, var(--bg) 70%, transparent);
+
+  --md-typeset-color: var(--fg);
+  --md-typeset-a-color: var(--fg);
+  --md-code-fg-color: var(--fg);
+  --md-code-bg-color: var(--ph);
+  --md-code-bg-color--light: color-mix(in srgb, var(--ph) 90%, transparent);
+  --md-code-bg-color--lighter: color-mix(in srgb, var(--ph) 54%, transparent);
+
+  --md-footer-fg-color: var(--muted);
+  --md-footer-bg-color: var(--bg);
+  --md-footer-bg-color--dark: var(--bg);
+}
+
+/* Slate paints headings and the header title pure white; keep them ink. */
+[data-md-color-scheme="slate"] .md-header__title,
+[data-md-color-scheme="slate"] .md-typeset :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--fg);
+}
+
+.md-typeset :is(h1, h2) {
+  font-family: var(--title-font);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.md-typeset a {
+  text-underline-offset: 0.15em;
+}
+
+/* Wordmark only: no emblem in the header or the drawer. theme.logo stays set so
+   Zensical doesn't fall back to its default icon. */
+.md-header__button.md-logo,
+.md-nav__button.md-logo {
+  display: none;
+}
+
+.md-header__topic:first-child,
+.md-nav--primary > .md-nav__title {
+  font-family: var(--logo-font);
+  font-weight: 600;
+  font-synthesis: none;
+}
+
+/* The header and drawer are paper, not a coloured bar. */
+.md-nav--primary > .md-nav__title {
+  color: var(--fg);
+  background-color: var(--bg);
+}
+
+/* Align the network footer with Zensical's grid and header. */
+footer.net .wrap {
+  max-width: 61rem;
+  padding: 0 0.8rem;
+}

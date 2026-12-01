@@ -8,6 +8,7 @@ check:
 # Run zensical (just docs serve)
 [working-directory: 'docs']
 docs *args:
+    ../scripts/look docs
     uv run --with-requirements requirements.txt zensical {{args}}
 
 # Regenerate docs card icons from docs/card-icons.toml
