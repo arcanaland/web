@@ -1,5 +1,5 @@
 /* Card mention: <span class="card">![](…/x.webp){ .card-icon } Name</span>.
-   card-peek.js adds img.card-peek, the whole card, shown on hover/focus,
+   card-peek.js (beside this file) adds img.card-peek, the whole card, shown on hover/focus,
    and wraps the name in span.card-name. */
 .md-typeset .card {
   position: relative;
@@ -24,6 +24,7 @@
   height: 1.2em;
   width: 1.2em;
   object-fit: cover;
+  margin: 0 0.15em;
   vertical-align: -0.2em;
   border-radius: 0.2em;
 }
@@ -41,6 +42,11 @@
   box-shadow: var(--md-shadow-z3);
   z-index: 3;
   pointer-events: none;
+}
+
+.md-typeset .card.peek-below img.card-peek {
+  bottom: auto;
+  top: calc(100% + 0.5em);
 }
 
 .md-typeset .card:hover img.card-peek,

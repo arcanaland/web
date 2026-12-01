@@ -1,0 +1,15 @@
+# Inline card icons for the blog. Same format as docs/card-icons.toml.
+
+# crop = WxH+X+Y
+
+[rider-waite-smith."major_arcana.08"]
+src = "h1200/major_arcana/08.jpg"
+crop = "275x275+18+155"
+
+[rider-waite-smith."minor_arcana.cups.eight"]
+src = "h1200/minor_arcana/cups/eight.jpg"
+crop = "200x200+53+166"
+
+[rider-waite-smith."major_arcana.16"]
+src = "h1200/major_arcana/16.jpg"
+crop = "498x498+85+0"
