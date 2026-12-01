@@ -1,6 +1,6 @@
 ---
 slug: "digitizing-my-tarot-decks"
-date: "2026-11-29"
+date: "2026-12-01"
 ---
 # Digitizing My Tarot Decks
 
@@ -8,7 +8,10 @@ date: "2026-11-29"
 
 I became interested in the fascinating world of tarot after playing an embarrassing amount of Balatro on my Steam Deck and wondering what those strange mystical cards in the game actually were. After purchasing my first tarot deck out of curiosity, I became hooked and have since amassed a healthy collection of personal decks. I enjoy sifting through the cards and admiring their beautiful and mesmerizing artwork.
 
+<!-- more -->
+
 Being a software developer, I wondered how difficult it would be to create a desktop application that would allow me to digitize my growing pile of tarot decks. That thought spawned the [Arcana Land](https://arcana.land) project and the [Tarot Canvas](https://flathub.org/en/apps/land.arcana.TarotCanvas) desktop application for Linux.
+
 
 ## From Card To Image
 
@@ -87,17 +90,11 @@ Not only does it let you view your own tarot cards (as well as cards from freely
 
 There are few texts describing tarot card meanings that are both permissively licensed and drafted in the last fifty years. Thankfully, the author [Mark McElroy](https://markmcelroy.com/) released his book of card meanings under the Uncopyright license in 2014, allowing me to package it for users of Tarot Canvas out of the box.
 
-
 ![A screenshot of the card meanings for The Star](./digitizing/esoterica-view.webp)
-
 
 Finally, another major feature is the ability to create custom tarot spreads in the application, which is saved as yet another TOML file. With these spreads, you can perform a reading from any one of your tarot decks by pulling cards at random into the slots of the custom spread.
 
 ![A screenshot of the Celtic Cross spread](./digitizing/spreads.webp)
-
-
-
-
 
 ## Future Direction
 
