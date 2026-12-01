@@ -19,7 +19,7 @@ Being a software developer, I wondered how difficult it would be to create a des
 
 Before I could start scanning cards, I needed to first design the file format and layout for a tarot deck on disk. The [Tarot Specifications](https://github.com/arcanaland/specifications) repo started with a simple Markdown sketch, but eventually ballooned into a behemoth [69-page PDF](https://github.com/arcanaland/specifications/releases/download/deck%2Fv2.0-rc.1/deck-v2.0-rc.1.pdf) (nice) describing the format in painstaking detail, as well as additional formal specs for [Tarot Spreads](https://github.com/arcanaland/specifications/blob/spread/SPREAD.md) and [Card Meanings](https://github.com/arcanaland/specifications/blob/main/ESOTERICA.md).
 
-Once I had the file format worked out, I started "scanning" individual cards by taking pictures of them with my iPhone and manually cropping them, which was obviously tedious and error-prone. So I pivoted into developing a a Python command-line tool named [deckle](https://github.com/arcanaland/deckle) that would help me automate this a bit.
+Once I had the file format worked out, I started "scanning" individual cards by taking pictures of them with my iPhone and manually cropping them, which was obviously tedious and error-prone. So I pivoted into developing a Python command-line tool named [deckle](https://github.com/arcanaland/deckle) that would help me automate this a bit.
 
 First, I created a 3D-printed jig that would be used while scanning, which would help identify the cards within the scanned images. With the jig and scanner set up, the command-line tool drives a workflow that is simple and almost meditative:
 
@@ -29,7 +29,7 @@ First, I created a 3D-printed jig that would be used while scanning, which would
 
 #### Organizing Images
 
-With individual cards as raw images in a folder, I needed to organize them into the format described in the specification. The solution I arrived at was to open the folder of images in KDE's image viewer Gwenview and assign each image a label in its [XDG User-Comment extended attribute](https://wiki.freedesktop.org/CommonExtendedAttributes) that corresponds to the shown card. For example, on a scan of the <span class="card">![](../../assets/cards/rider-waite-smith/major_arcana.08.webp){ .card-icon } Strength</span> card, I'd write the label `major_arcana.08` in Gwenview and for  the <span class="card">![](../../assets/cards/rider-waite-smith/minor_arcana.cups.eight.webp){ .card-icon } Eight of Cups</span>, I would write `minor_arcana.cups.eight`. 
+With individual cards as raw images in a folder, I needed to organize them into the format described in the specification. The solution I arrived at was to open the folder of images in KDE's image viewer Gwenview and assign each image a label in its [XDG User-Comment extended attribute](https://wiki.freedesktop.org/CommonExtendedAttributes) that corresponds to the shown card. For example, on a scan of the <span class="card">![](../../assets/cards/rider-waite-smith/major_arcana.08.webp){ .card-icon } Strength</span> card, I'd write the label `major_arcana.08` in Gwenview and for the <span class="card">![](../../assets/cards/rider-waite-smith/minor_arcana.cups.eight.webp){ .card-icon } Eight of Cups</span>, I would write `minor_arcana.cups.eight`. 
 
 Lastly, a final pass of the command-line tool reorganizes images based on their label and outputs them into a structured format to my `~/.local/share/tarot` library. 
 
@@ -71,7 +71,7 @@ Lastly, a final pass of the command-line tool reorganizes images based on their 
     packager = "Adam Fidel <adam@arcana.land>"
     identifier = "cards.wands/deck/wisdom-of-pooh-tarot"
 
-    attribution = "Created by Serefina & Angel Mesa. Illustrated by Kat. L Amsel"
+    attribution = "Created by Serefina & Angel Mesa. Illustrated by Kat L. Amsel"
     rights_status = "https://rightsstatements.org/vocab/InC/1.0/"
     redistribution = "none"
 
@@ -82,7 +82,7 @@ Lastly, a final pass of the command-line tool reorganizes images based on their 
 
 ## Tarot Canvas
 
-After scanning my tarot decks into images on my computer, it would be nice be able to view them in something besides a file browser. So I created the desktop app [Tarot Canvas](https://flathub.org/en/apps/land.arcana.TarotCanvas) that has evolved into comprehensive application for viewing, reading and studying tarot.
+After scanning my tarot decks into images on my computer, it would be nice to be able to view them in something besides a file browser. So I created the desktop app [Tarot Canvas](https://flathub.org/en/apps/land.arcana.TarotCanvas) that has evolved into a comprehensive application for viewing, reading and studying tarot.
 
 ![A screenshot of the This Might Hurt Tarot deck in Tarot Canvas](./digitizing/deck-view.webp)
 
@@ -92,7 +92,7 @@ There are few texts describing tarot card meanings that are both permissively li
 
 ![A screenshot of the card meanings for The Star](./digitizing/esoterica-view.webp)
 
-Finally, another major feature is the ability to create custom tarot spreads in the application, which is saved as yet another TOML file. With these spreads, you can perform a reading from any one of your tarot decks by pulling cards at random into the slots of the custom spread.
+Finally, another major feature is the ability to create custom tarot spreads in the application, which are saved as yet another TOML file. With these spreads, you can perform a reading from any one of your tarot decks by pulling cards at random into the slots of the custom spread.
 
 ![A screenshot of the Celtic Cross spread](./digitizing/spreads.webp)
 
