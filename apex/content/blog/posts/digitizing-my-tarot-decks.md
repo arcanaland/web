@@ -4,7 +4,7 @@ date: "2026-12-01"
 ---
 # Digitizing My Tarot Decks
 
-<video src="./reading.webm" autoplay loop></video>
+<video src="./digitizing/reading.webm" autoplay loop muted playsinline width="2260" height="1024"></video>
 
 I became interested in the fascinating world of tarot after playing an embarrassing amount of Balatro on my Steam Deck and wondering what those strange mystical cards in the game actually were. After purchasing my first tarot deck out of curiosity, I became hooked and have since amassed a healthy collection of personal decks. I enjoy sifting through the cards and admiring their beautiful and mesmerizing artwork.
 
@@ -15,7 +15,7 @@ Being a software developer, I wondered how difficult it would be to create a des
 
 ## From Card To Image
 
-![A 3D-printed scanning jig for tarot cards](./jig.jpeg)
+![A 3D-printed scanning jig for tarot cards](./digitizing/jig.jpeg)
 
 Before I could start scanning cards, I needed to first design the file format and layout for a tarot deck on disk. The [Tarot Specifications](https://github.com/arcanaland/specifications) repo started with a simple Markdown sketch, but eventually ballooned into a behemoth [69-page PDF](https://github.com/arcanaland/specifications/releases/download/deck%2Fv2.0-rc.1/deck-v2.0-rc.1.pdf) (nice) describing the format in painstaking detail, as well as additional formal specs for [Tarot Spreads](https://github.com/arcanaland/specifications/blob/spread/SPREAD.md) and [Card Meanings](https://github.com/arcanaland/specifications/blob/main/ESOTERICA.md).
 
