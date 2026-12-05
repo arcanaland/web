@@ -1,13 +1,3 @@
-{#-
-  The shared header for the Zensical sites, copied to overrides/partials/header.html by
-  scripts/look. Based on zensical-ui 0.0.42's partials/header.html.
-
-  Shape: the wordmark, then the site's own links, then search and the light/dark toggle on
-  the right. The links are the site's top-level `nav` from zensical.toml, so their labels live
-  there and the mobile drawer lists the same ones. A section links to its first page. A link to
-  another host carries the external mark. Unlike the stock header, the wordmark stays put on
-  scroll: there is no page-title topic.
--#}
 {% macro first_page(item) -%}
   {%- if item.children -%}{{ first_page(item.children | first) }}{%- else -%}{{ item.url }}{%- endif -%}
 {%- endmacro %}

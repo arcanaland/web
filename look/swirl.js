@@ -1,14 +1,4 @@
-// The swirl band: Tarot Canvas's ground shader (tarot_canvas/resources/shaders/swirl.frag,
-// PARAMS from ui/canvas/swirl.py), ported to WebGL 1. Draws into every `.band.swirl canvas`.
-//
-// Two departures from the app: the field's unit comes from the band's width, not its short side,
-// so a short band is a slice through a landscape-shaped field rather than a squeezed one; and
-// there is no parallax, since nothing pans.
-//
-// The three colours are the CSS custom properties --swirl-1/2/3 (swirl.css), read again whenever
-// the theme changes. Without WebGL the band gets class `nogl` and keeps its CSS gradient. Under
-// prefers-reduced-motion it draws one still frame. It only animates while on screen and while
-// the tab is visible.
+/* The swirl shader taken from Tarot Canvas */
 (() => {
   "use strict";
 
@@ -142,8 +132,7 @@ void main() {
     document.addEventListener("visibilitychange", resume);
     reduceMotion.addEventListener("change", resume);
 
-    // The colours follow the theme: Zensical's toggle sets data-md-color-scheme on <body>,
-    // the decks site sets data-theme on <html>, and "auto" follows the OS.
+    // The colors follow the theme:
     const recolour = () => { colours(); draw(); };
     const watch = new MutationObserver(recolour);
     watch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });

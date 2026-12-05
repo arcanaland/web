@@ -1,12 +1,3 @@
-{#-
-  The home page (content/index.md sets `template: home.html`): the swirl band, a centred
-  heading and lede, then the destinations as a list, one link per row.
-
-  Every visible string comes from index.md: `title`, `heading` and `destinations` from its
-  front matter, the lede from its body. This template writes none. A missing one renders the
-  text marker, which the post-build check in netlify.toml turns into a failed build. The marker's
-  name is split here so that the source check on this file passes.
--#}
 {% extends "main.html" %}
 
 {% macro slot(value, what) -%}

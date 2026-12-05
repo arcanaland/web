@@ -12,8 +12,6 @@ publishable:
       glob: ["docs/**", "look/**"]
       run: scripts/slop-guard {all_files} && scripts/no-clankertext {all_files}
 
-# After a site's build, from its Netlify build command: the text marker must not reach the
-# built pages either (a template renders it for a missing string).
 built:
   jobs:
     - name: apex

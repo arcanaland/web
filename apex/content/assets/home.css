@@ -1,11 +1,3 @@
-/* The home page (overrides/home.html): the swirl band, a centred heading and lede, then the
-   destinations as a list in the same 680 px column as decks' About. Sizes are px, as in
-   look/footer.css, so they match the decks site under Zensical's 125% root.
-
-   Vertical rhythm: band, ~72 px (44 here plus Zensical's main padding), heading, 28 px, lede,
-   72 px, list, at least 104 px (40 here plus the footer's 64), footer. On a window taller than
-   the page, Zensical pins the footer to the bottom and the extra lands above it. */
-
 /* The band runs flush under the header. */
 .md-container > .band.swirl {
   margin: 0;

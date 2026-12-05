@@ -72,8 +72,6 @@
   background-color: var(--bg);
 }
 
-/* The shared header (header.html): wordmark, the site's links beside it, then search and
-   the toggle. The current link is ink with an underline, the rest muted, as on decks. */
 .md-header__wordmark {
   margin: 0 0.4rem;
   color: var(--fg);

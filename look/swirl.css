@@ -1,10 +1,4 @@
-/* The swirl band (swirl.js): full width, Tarot Canvas's ground in the page's theme.
-   Markup: <div class="band swirl"><canvas aria-hidden="true"></canvas></div>, plus `tall` for
-   the home page's height. Sizes are px so it renders the same under Zensical's 125% root and
-   the decks site's 100%.
-
-   --swirl-1/2/3 are the shader's colour_1 (mid), colour_2 (dark) and colour_3 (light): "paper"
-   in light, Tarot Canvas's "grey" ground hue in dark. Selectors mirror tokens.css. */
+/* The swirl based on Tarot Canvas */
 :root,
 [data-md-color-scheme="default"] {
   --swirl-1: #ececec;
