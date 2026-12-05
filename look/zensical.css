@@ -38,8 +38,7 @@
   --md-footer-bg-color--dark: var(--bg);
 }
 
-/* Slate paints headings and the header title pure white; keep them ink. */
-[data-md-color-scheme="slate"] .md-header__title,
+/* Slate paints headings pure white; keep them ink. */
 [data-md-color-scheme="slate"] .md-typeset :is(h1, h2, h3, h4, h5, h6) {
   color: var(--fg);
 }
@@ -61,7 +60,6 @@
   display: none;
 }
 
-.md-header__topic:first-child,
 .md-nav--primary > .md-nav__title {
   font-family: var(--logo-font);
   font-weight: 600;
@@ -72,6 +70,72 @@
 .md-nav--primary > .md-nav__title {
   color: var(--fg);
   background-color: var(--bg);
+}
+
+/* The shared header (header.html): wordmark, the site's links beside it, then search and
+   the toggle. The current link is ink with an underline, the rest muted, as on decks. */
+.md-header__wordmark {
+  margin: 0 0.4rem;
+  color: var(--fg);
+  font: 600 0.9rem/2.4rem var(--logo-font);
+  font-synthesis: none;
+  white-space: nowrap;
+}
+
+.md-header__wordmark:hover {
+  color: var(--fg);
+}
+
+.md-header__sitenav {
+  display: flex;
+  flex-grow: 1;
+  align-self: stretch;
+  gap: 1.1rem;
+  margin: 0 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.md-header__sitenav li {
+  display: flex;
+}
+
+.md-header__sitenav a {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font: 500 0.72rem var(--ui-font);
+  white-space: nowrap;
+  box-shadow: inset 0 -2px 0 transparent;
+}
+
+.md-header__sitenav a:hover,
+.md-header__sitenav a:focus-visible {
+  color: var(--fg);
+}
+
+.md-header__sitenav a[aria-current] {
+  color: var(--fg);
+  box-shadow: inset 0 -2px 0 var(--fg);
+}
+
+.md-header__ext {
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-left: 0.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.7;
+}
+
+/* Below this the drawer carries the same links. */
+@media screen and (max-width: 44.9375em) {
+  .md-header__sitenav {
+    visibility: hidden;
+  }
 }
 
 /* Align the network footer with Zensical's grid and header. */
