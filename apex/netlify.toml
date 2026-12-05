@@ -1,7 +1,7 @@
 # The apex site (arcana.land). Netlify base directory is "apex".
 [build]
   publish = "site"
-  command = "lefthook run publishable --job apex --no-auto-install --no-tty && ../scripts/look apex && zensical build"
+  command = "lefthook run publishable --job apex --no-auto-install --no-tty && ../scripts/look apex && zensical build && lefthook run built --job apex --no-auto-install --no-tty"
   ignore = 'test "$CACHED_COMMIT_REF" != "$COMMIT_REF" && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../lefthook.yml ../scripts ../look'
 
 [build.environment]

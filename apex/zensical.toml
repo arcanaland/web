@@ -11,6 +11,11 @@ extra_css = [
   "look/card.css",
 ]
 extra_javascript = ["look/card-peek.js"]
+# The header's links (look/header.html) and the mobile drawer. The home page isn't listed.
+nav = [
+  { "News" = "blog/index.md" },
+  { "Docs" = "https://docs.arcana.land/" },
+]
 
 [project.theme]
 logo = "assets/logo.svg"

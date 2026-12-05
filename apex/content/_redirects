@@ -1,6 +1,2 @@
 # Serve .well-known files
 /.well-known/*   /well-known/:splat   200
-
-# Redirect root to GitHub org. The "!" forces it over index.html; delete this
-# rule once content/index.md is the home page.
-/   https://github.com/arcanaland   302!

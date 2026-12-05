@@ -11,3 +11,8 @@ publishable:
     - name: docs
       glob: ["docs/**", "look/**"]
       run: scripts/slop-guard {all_files} && scripts/no-clankertext {all_files}
+
+built:
+  jobs:
+    - name: apex
+      run: scripts/no-clankertext apex/site
