@@ -14,4 +14,4 @@ destinations:
     href: blog/
 ---
 
-We provide open standards, tools and resources for exploring digital tarot decks and associated esoterica.
+We provide open standards, tools and resources for digital tarot decks and associated esoterica.
