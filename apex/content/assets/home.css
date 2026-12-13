@@ -28,8 +28,8 @@
 .home-lede {
   max-width: 500px;
   margin: 28px auto 0;
-  color: var(--muted);
-  font: 17px/1.7 var(--caption-font);
+  color: color-mix(in srgb, var(--fg) 50%, var(--muted));
+  font: 17px/1.5 var(--caption-font);
   text-wrap: balance;
 }
 
@@ -42,13 +42,19 @@
 }
 
 .home-dests {
-  max-width: 680px;
+  max-width: 520px;
   margin: 0 auto 40px;
   padding: 0;
   list-style: none;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 40px;
 }
 
 .home-dests li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   border-top: 1px solid var(--rule);
 }
 
@@ -58,30 +64,30 @@
 
 .home-dests a {
   display: grid;
-  grid-template-columns: 200px 1fr;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   grid-template-rows: auto 1fr;
-  column-gap: 24px;
   row-gap: 4px;
-  padding: 18px 0;
+  padding: 24px 0;
   color: var(--fg);
   text-decoration: none;
 }
 
 .home-dests .name {
   grid-row: 1 / 3;
-  font: 400 26px/1.1 var(--title-font);
+  font: 600 20px/1.2 var(--caption-font);
   font-synthesis: none;
 }
 
 .home-dests .line {
   font: 16px/1.5 var(--caption-font);
+  color: color-mix(in srgb, var(--fg) 25%, var(--muted));
 }
 
-/* The footer's address style, made larger. */
 .home-dests .address {
   align-self: start;
   color: var(--muted);
-  font: 14px var(--mono-font);
+  font: 13px var(--mono-font);
 }
 
 .home-dests a:hover .name,
@@ -97,7 +103,7 @@
 }
 
 @media (max-width: 600px) {
-  .home-dests a {
+  .home-dests {
     grid-template-columns: 1fr;
   }
 

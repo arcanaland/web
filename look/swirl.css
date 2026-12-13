@@ -32,7 +32,7 @@
 }
 
 .band.swirl.tall {
-  height: clamp(120px, 22vw, 240px);
+  height: clamp(96px, 17.6vw, 192px);
 }
 
 .band.swirl canvas {
