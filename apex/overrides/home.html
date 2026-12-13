@@ -11,7 +11,6 @@
 {% block styles %}
   {{ super() }}
   <link rel="stylesheet" href="{{ 'look/swirl.css' | url }}">
-  <link rel="stylesheet" href="{{ 'look/app.css' | url }}">
   <link rel="stylesheet" href="{{ 'assets/home.css' | url }}">
 {% endblock %}
 
@@ -40,24 +39,28 @@
         <h1>{{ slot(page.meta.heading, "") }}</h1>
         <div class="home-lede">{{ slot(page.content, "") }}</div>
       </div>
-      {% for app in page.meta.apps or [] %}
-        <section class="home-app">
-          <a class="home-app__title" href="{{ app.href | url }}">
-            {% if app.icon %}<img src="{{ app.icon | url }}" alt="">{% endif %}
-            <span class="name">{{ slot(app.name, "the app's name") }}</span>
-          </a>
-          <p class="line">{{ slot(app.line, "one line on the app") }}</p>
-          {% include "partials/app-get.html" %}
-        </section>
-      {% endfor %}
       <ul class="home-dests">
         {% for dest in page.meta.destinations or [none] %}
-          <li>
+          {#- A row with `downloads` (an app) shows them where the others show their
+              address, as links of their own beside the row's link. -#}
+          <li{% if dest and dest.downloads %} class="app"{% endif %}>
             <a href="{{ (dest.href if dest else '') | url }}">
               <span class="name">{{ slot(dest and dest.name, "") }}</span>
               <span class="line">{{ slot(dest and dest.line, "") }}</span>
-              <span class="address">{{ slot(dest and dest.address, "") }}</span>
+              {% if not (dest and dest.downloads) %}
+                <span class="address">{{ slot(dest and dest.address, "") }}</span>
+              {% endif %}
             </a>
+            {% if dest and dest.downloads %}
+              <span class="address downloads">
+                {% for d in dest.downloads %}
+                  <a href="{{ d.href }}">
+                    <span class="dl-icon" aria-hidden="true">{% include ".icons/simple/" ~ d.icon ~ ".svg" %}</span>
+                    {{- slot(d.label, "a download link's label") -}}
+                  </a>
+                {% endfor %}
+              </span>
+            {% endif %}
           </li>
         {% endfor %}
       </ul>

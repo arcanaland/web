@@ -3,10 +3,9 @@ template: home.html
 title: "Arcana Land"
 description: "Arcana Land provides open standards, tools and resources for exploring digital tarot decks and associated esoterica."
 heading: "Arcana Land"
-apps:
+destinations:
   - name: "Tarot Canvas"
-    line: "Explore and arrange tarot decks"
-    icon: look/tarot-canvas.svg
+    line: "Explore and arrange tarot decks."
     href: https://docs.arcana.land/tarot-canvas/
     downloads:
       - icon: flathub
@@ -15,7 +14,6 @@ apps:
       - icon: apple
         href: https://github.com/arcanaland/tarot-canvas/releases/latest/download/tarot-canvas-macos-arm64.dmg
         label: "macOS"
-destinations:
   - name: "Docs"
     line: "Help and frequently asked questions."
     address: docs.arcana.land
