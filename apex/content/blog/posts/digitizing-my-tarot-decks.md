@@ -82,7 +82,7 @@ Lastly, a final pass of the command-line tool reorganizes images based on their 
 
 ## Tarot Canvas
 
-After scanning my tarot decks into images on my computer, it would be nice to be able to view them in something besides a file browser. So I created the desktop app [Tarot Canvas](https://flathub.org/en/apps/land.arcana.TarotCanvas) that has evolved into a comprehensive application for viewing, reading and studying tarot.
+After scanning my tarot decks into images on my computer, it would be nice to be able to view them in something besides a file browser. So I created the desktop app [Tarot Canvas](https://docs.arcana.land/tarot-canvas) that has evolved into a comprehensive application for viewing, reading and studying tarot.
 
 ![A screenshot of the This Might Hurt Tarot deck in Tarot Canvas](./digitizing/deck-view.webp)
 
