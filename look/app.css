@@ -1,5 +1,6 @@
-/* An app's download buttons (look/app-get.html), its page header and its screenshot
-   carousel (docs' app.html, look/carousel.js). */
+/* An app's page (docs' app.html): its download buttons (the `downloads` macro in
+   look/macros.html), its header and its screenshot carousel (look/carousel.js). The
+   lightbox is the theme's GLightbox. */
 
 /* Download buttons: ink pills, as Flathub's and the stores' badges are, in both themes. */
 .app-get {
@@ -8,7 +9,7 @@
   gap: 10px;
 }
 
-.app-get .app-get__btn {
+.md-typeset .app-get a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -23,24 +24,24 @@
   white-space: nowrap;
 }
 
-.app-get .app-get__btn:hover {
+.md-typeset .app-get a:hover {
   background: #2a2a2a;
   color: #fff;
 }
 
-.app-get .app-get__btn:focus-visible {
+.md-typeset .app-get a:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 2px;
 }
 
-.app-get__icon {
+.app-get .dl-icon {
   pointer-events: none; /* no tooltip from the icon's own <title> */
   display: flex;
   width: 20px;
   height: 20px;
 }
 
-.app-get__icon svg {
+.app-get .dl-icon svg {
   width: 100%;
   height: 100%;
   fill: currentColor;
@@ -69,7 +70,7 @@
 }
 
 /* An app page's headings are all sans, whatever the site sets for its other pages. */
-.md-typeset:has(> .app-head) :is(h2, h3, h4, h5, h6) {
+.md-typeset .app-page :is(h2, h3, h4, h5, h6) {
   font-family: var(--ui-font);
   font-weight: 600;
 }
@@ -131,6 +132,7 @@
 
 .app-shots__slide a {
   display: block;
+  cursor: zoom-in;
 }
 
 .md-typeset .app-shots__slide img {
@@ -223,9 +225,7 @@
   .app-shots.is-ready .app-shots__arrow {
     display: none;
   }
-}
 
-@media (max-width: 600px) {
   .app-head__icon {
     width: 80px;
     height: 80px;
@@ -234,73 +234,4 @@
   .md-typeset .app-head h1 {
     font-size: 1.8rem;
   }
-}
-
-/* The lightbox: the screenshot at up to the viewport's size, over a dimmed page. */
-.app-shots__modal {
-  width: 100vw;
-  max-width: none;
-  height: 100vh;
-  max-height: none;
-  margin: 0;
-  padding: 24px 72px;
-  border: 0;
-  background: transparent;
-  cursor: zoom-out;
-}
-
-.app-shots__modal::backdrop {
-  background: rgba(0, 0, 0, 0.85);
-}
-
-html:has(.app-shots__modal[open]) {
-  overflow: hidden;
-}
-
-.app-shots__modal[open] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.app-shots__modal figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 100%;
-  max-height: 100%;
-  margin: 0;
-}
-
-.app-shots__modal img {
-  min-height: 0;
-  max-width: 100%;
-  max-height: calc(100vh - 96px);
-  object-fit: contain;
-}
-
-.app-shots__modal figcaption {
-  margin-top: 12px;
-  color: #e8e8e8;
-  font: 0.9rem/1.5 var(--ui-font);
-  text-align: center;
-}
-
-.app-shots.is-ready .app-shots__modal .app-shots__arrow {
-  position: fixed;
-  display: flex;
-}
-
-.app-shots__slide a {
-  cursor: zoom-in;
-}
-
-@media (max-width: 600px) {
-  .app-shots__modal {
-    padding: 16px;
-  }
-}
-
-.app-shots__modal:focus {
-  outline: none;
 }

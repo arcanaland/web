@@ -5,6 +5,8 @@ summary: "Explore and arrange tarot decks"
 app_icon: look/tarot-canvas.svg
 hide:
   - toc
+# The same links as the Tarot Canvas row of apex/content/index.md: change both.
+# The .dmg name is tarot-canvas's release asset; renaming it there breaks this link.
 downloads:
   - icon: flathub
     href: https://flathub.org/en/apps/land.arcana.TarotCanvas
@@ -12,6 +14,7 @@ downloads:
   - icon: apple
     href: https://github.com/arcanaland/tarot-canvas/releases/latest/download/tarot-canvas-macos-arm64.dmg
     label: "macOS"
+screenshot_size: [2256, 1656]
 screenshots:
   - src: tarot-canvas/screenshots/main-window.webp
     caption: "Main view of a single card"

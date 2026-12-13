@@ -1,10 +1,9 @@
 // Screenshot carousels ([data-carousel], from docs' app.html). The track is a CSS
-// scroll-snap row, so it already scrolls and swipes; this adds the arrows and the dots,
-// wraps around at either end, and opens a clicked slide in the page's lightbox (a
-// <dialog>), where the arrows and arrow keys step through the same slides. Without JS a
-// click opens the image file.
+// scroll-snap row, so it already scrolls and swipes without JS; this adds the arrows and
+// the dots, and wraps around at either end. A click on a slide opens the theme's
+// GLightbox (the slides' links are .glightbox), not anything here.
 (() => {
-  const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
   for (const root of document.querySelectorAll("[data-carousel]")) {
     const track = root.querySelector(".app-shots__track");
@@ -13,70 +12,53 @@
     const n = slides.length;
     if (n < 2) continue;
 
-    let current = -1;
+    let current = 0;
     const show = (i) => {
-      if (i === current) return;
       current = i;
-      dots.forEach((d, j) => d.setAttribute("aria-current", j === i ? "true" : "false"));
+      dots.forEach((d, j) => d.setAttribute("aria-current", String(j === i)));
     };
-    // While a click's scroll is under way, the slide it aims at is current, so a second
-    // click goes on from there rather than from wherever the animation has got to. A swipe
-    // that interrupts it takes over after a second.
-    let target = null;
-    let release;
+
+    // The slide at least half in view, as the observer last reported it. Nothing here
+    // assumes how wide a slide is.
+    let inView = 0;
+    // While an arrow's or a dot's scroll is under way, its target stays current: the
+    // slides it passes don't flash in the dots, and a second click goes on from the
+    // target. The scroll's end, or the reader taking hold of the track, hands back to
+    // the observer.
+    let steering = false;
+    const release = () => {
+      if (!steering) return;
+      steering = false;
+      show(inView);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          // Not isIntersecting, which stays true below the threshold too.
+          if (e.intersectionRatio >= 0.5) inView = slides.indexOf(e.target);
+        }
+        if (!steering) show(inView);
+      },
+      { root: track, threshold: 0.5 },
+    );
+    slides.forEach((s) => observer.observe(s));
+
     const go = (i) => {
       i = (i + n) % n;
-      target = i;
       show(i);
-      clearTimeout(release);
-      release = setTimeout(() => (target = null), 1000);
-      track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? "smooth" : "auto" });
-    };
-    const onScroll = () => {
-      const at = Math.round(track.scrollLeft / track.clientWidth);
-      if (target !== null && at !== target) return;
-      target = null;
-      show(at);
+      if (i === inView) return; // no scroll, so no scrollend to wait for
+      steering = true;
+      track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior });
     };
 
-    const stage = root.querySelector(".app-shots__stage");
-    stage.querySelector(".app-shots__arrow--prev").addEventListener("click", () => go(current - 1));
-    stage.querySelector(".app-shots__arrow--next").addEventListener("click", () => go(current + 1));
-
-    const modal = root.querySelector(".app-shots__modal");
-    if (modal) {
-      const img = modal.querySelector("img");
-      const cap = modal.querySelector("figcaption");
-      let shown = 0;
-      const view = (i) => {
-        shown = (i + n) % n;
-        img.src = slides[shown].querySelector("a").href;
-        cap.textContent = slides[shown].querySelector("figcaption").textContent;
-      };
-      slides.forEach((slide, i) =>
-        slide.querySelector("a").addEventListener("click", (e) => {
-          e.preventDefault();
-          view(i);
-          modal.showModal();
-          modal.focus(); // not the first arrow, which would show its focus ring
-        }),
-      );
-      modal.querySelector(".app-shots__arrow--prev").addEventListener("click", () => view(shown - 1));
-      modal.querySelector(".app-shots__arrow--next").addEventListener("click", () => view(shown + 1));
-      modal.addEventListener("click", (e) => {
-        if (!e.target.closest(".app-shots__arrow")) modal.close();
-      });
-      modal.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowLeft") view(shown - 1);
-        else if (e.key === "ArrowRight") view(shown + 1);
-      });
-      // The carousel ends on the slide last seen in the lightbox.
-      modal.addEventListener("close", () => {
-        if (shown !== current) go(shown);
-      });
+    track.addEventListener("scrollend", release);
+    for (const type of ["pointerdown", "wheel", "keydown"]) {
+      track.addEventListener(type, release, { passive: true });
     }
+    root.querySelector(".app-shots__arrow--prev").addEventListener("click", () => go(current - 1));
+    root.querySelector(".app-shots__arrow--next").addEventListener("click", () => go(current + 1));
     dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
-    track.addEventListener("scroll", onScroll, { passive: true });
 
     show(0);
     root.classList.add("is-ready");

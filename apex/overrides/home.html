@@ -1,8 +1,6 @@
 {% extends "main.html" %}
 
-{% macro slot(value, what) -%}
-  {%- if value -%}{{ value }}{%- else -%}<clanker{{ '' }}text>{{ what }}</clanker{{ '' }}text>{%- endif -%}
-{%- endmacro %}
+{% from "partials/macros.html" import slot, downloads %}
 
 {% block htmltitle %}
   <title>{{ slot(page.meta.title, "the home page's title") }}</title>
@@ -52,14 +50,7 @@
               {% endif %}
             </a>
             {% if dest and dest.downloads %}
-              <span class="address downloads">
-                {% for d in dest.downloads %}
-                  <a href="{{ d.href }}">
-                    <span class="dl-icon" aria-hidden="true">{% include ".icons/simple/" ~ d.icon ~ ".svg" %}</span>
-                    {{- slot(d.label, "a download link's label") -}}
-                  </a>
-                {% endfor %}
-              </span>
+              {{ downloads(dest.downloads, "address downloads") }}
             {% endif %}
           </li>
         {% endfor %}

@@ -1,6 +1,6 @@
 [build]
   publish = "site"
-  command = "lefthook run publishable --job docs --no-auto-install --no-tty && ../scripts/look docs && zensical build"
+  command = "lefthook run publishable --job docs --no-auto-install --no-tty && ../scripts/look docs && zensical build && lefthook run built --job docs --no-auto-install --no-tty"
   ignore = 'test "$CACHED_COMMIT_REF" != "$COMMIT_REF" && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../lefthook.yml ../scripts ../look'
 
 [build.environment]
