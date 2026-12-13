@@ -97,11 +97,18 @@
   font: 13px var(--mono-font);
 }
 
-.home-dests li > a:hover .name,
+.home-dests li > a:hover:not(:has(.address:hover)) .name,
 .home-dests li > a:focus-visible .name {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
+}
+
+.home-dests li > a .address:hover,
+.home-dests li > a:focus-visible .address {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .home-dests li > a:focus-visible {
