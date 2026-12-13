@@ -9,7 +9,7 @@ destinations:
     address: arcana.land/cards
     href: cards
   - name: Decks
-    line: "Tarot deck database."
+    line: "Database of tarot decks."
     address: decks.arcana.land
     href: https://decks.arcana.land/
   - name: "Docs"
