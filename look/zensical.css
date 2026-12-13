@@ -62,7 +62,7 @@
 
 .md-nav--primary > .md-nav__title {
   font-family: var(--logo-font);
-  font-weight: 600;
+  font-weight: 400;
   font-synthesis: none;
 }
 
@@ -75,8 +75,12 @@
 .md-header__wordmark {
   margin: 0 0.4rem;
   color: var(--fg);
-  font: 600 0.9rem/2.4rem var(--logo-font);
+  /* Forum has one weight and a small x-height (0.420 em against Source Serif's 0.475), so
+     it is set larger rather than bolder. */
+  font: 400 1rem/2.4rem var(--logo-font);
   font-synthesis: none;
+  /* A hairline stroke in the text's own colour stands in for the bold Forum lacks. */
+  -webkit-text-stroke: 0.005em currentColor;
   white-space: nowrap;
 }
 
@@ -99,13 +103,13 @@
 }
 
 /* The wordmark and the links are each centred in the header's height, so their baselines
-   differ by the gap between (ascent - descent) x size of the two fonts (Source Serif 4:
-   1.036 - 0.335, at 0.9rem; Source Sans 3: 1.024 - 0.400, at 0.72rem). Half of that gap
+   differ by the gap between (ascent - descent) x size of the two fonts (Forum:
+   0.856 - 0.248, at 1rem; Source Sans 3: 1.024 - 0.400, at 0.72rem). Half of that gap
    lowers the links onto the wordmark's baseline; padding in a centred box moves it by half. */
 .md-header__sitenav a {
   display: flex;
   align-items: center;
-  padding-top: calc(0.701 * 0.9rem - 0.624 * 0.72rem);
+  padding-top: calc(0.608 * 1rem - 0.624 * 0.72rem);
   color: var(--muted);
   font: 500 0.72rem var(--ui-font);
   white-space: nowrap;

@@ -1,0 +1,11 @@
+{#- An app's download buttons, from `app.downloads` in the page's front matter: each has
+    `icon` (a Zensical simple-icons name, e.g. flathub, apple), `href` and `label`.
+    Used by docs' app.html and the apex home. -#}
+<div class="app-get">
+  {% for d in app.downloads %}
+    <a class="app-get__btn" href="{{ d.href }}">
+      <span class="app-get__icon" aria-hidden="true">{% include ".icons/simple/" ~ d.icon ~ ".svg" %}</span>
+      <span>{%- if d.label -%}{{ d.label }}{%- else -%}<clanker{{ '' }}text>a download button's label</clanker{{ '' }}text>{%- endif -%}</span>
+    </a>
+  {% endfor %}
+</div>

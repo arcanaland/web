@@ -1,6 +1,6 @@
 #!/bin/sh
 # Copy the shared look into a Zensical site: look/ -> <site>/content/look/, and the
-# partials look/footer.html and look/header.html -> <site>/overrides/partials/.
+# partials look/*.html -> <site>/overrides/partials/.
 # All targets are gitignored.
 set -eu
 [ "$#" -eq 1 ] || { echo "usage: scripts/look <site>" >&2; exit 2; }
@@ -10,5 +10,5 @@ site="$root/$1"
 
 rm -rf "$site/content/look"
 mkdir -p "$site/content/look" "$site/overrides/partials"
-(cd "$root/look" && tar cf - --exclude=footer.html --exclude=header.html .) | (cd "$site/content/look" && tar xf -)
-cp "$root/look/footer.html" "$root/look/header.html" "$site/overrides/partials/"
+(cd "$root/look" && tar cf - --exclude='*.html' .) | (cd "$site/content/look" && tar xf -)
+cp "$root"/look/*.html "$site/overrides/partials/"

@@ -11,6 +11,7 @@
 {% block styles %}
   {{ super() }}
   <link rel="stylesheet" href="{{ 'look/swirl.css' | url }}">
+  <link rel="stylesheet" href="{{ 'look/app.css' | url }}">
   <link rel="stylesheet" href="{{ 'assets/home.css' | url }}">
 {% endblock %}
 
@@ -39,6 +40,16 @@
         <h1>{{ slot(page.meta.heading, "") }}</h1>
         <div class="home-lede">{{ slot(page.content, "") }}</div>
       </div>
+      {% for app in page.meta.apps or [] %}
+        <section class="home-app">
+          <a class="home-app__title" href="{{ app.href | url }}">
+            {% if app.icon %}<img src="{{ app.icon | url }}" alt="">{% endif %}
+            <span class="name">{{ slot(app.name, "the app's name") }}</span>
+          </a>
+          <p class="line">{{ slot(app.line, "one line on the app") }}</p>
+          {% include "partials/app-get.html" %}
+        </section>
+      {% endfor %}
       <ul class="home-dests">
         {% for dest in page.meta.destinations or [none] %}
           <li>

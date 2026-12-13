@@ -1,0 +1,306 @@
+/* An app's download buttons (look/app-get.html), its page header and its screenshot
+   carousel (docs' app.html, look/carousel.js). */
+
+/* Download buttons: ink pills, as Flathub's and the stores' badges are, in both themes. */
+.app-get {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.app-get .app-get__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 18px 0 14px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #000;
+  color: #fff;
+  font: 500 15px/1 var(--ui-font);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.app-get .app-get__btn:hover {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.app-get .app-get__btn:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.app-get__icon {
+  pointer-events: none; /* no tooltip from the icon's own <title> */
+  display: flex;
+  width: 20px;
+  height: 20px;
+}
+
+.app-get__icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* The app page's header: icon, name and summary, then the buttons. */
+.md-typeset .app-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 24px;
+  row-gap: 20px;
+  margin: 0 0 32px;
+}
+
+.app-head__icon {
+  width: 112px;
+  height: 112px;
+}
+
+.md-typeset .app-head h1 {
+  margin: 0;
+  color: var(--fg);
+  font: 600 2.2rem/1.1 var(--ui-font);
+  letter-spacing: -0.01em;
+}
+
+/* An app page's headings are all sans, whatever the site sets for its other pages. */
+.md-typeset:has(> .app-head) :is(h2, h3, h4, h5, h6) {
+  font-family: var(--ui-font);
+  font-weight: 600;
+}
+
+.md-typeset .app-head__summary {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font: 1.05rem/1.4 var(--ui-font);
+}
+
+.app-head .app-get {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 60em) {
+  .app-head .app-get {
+    grid-column: auto;
+    justify-content: flex-end;
+  }
+
+  .md-typeset .app-head {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+
+/* The carousel: a scroll-snap track, so it scrolls and swipes without JS too. The arrows
+   and dots appear once carousel.js marks it ready. */
+.app-shots {
+  margin: 0 0 40px;
+}
+
+.app-shots__stage {
+  position: relative;
+}
+
+.app-shots__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 10px;
+  background: var(--ph);
+}
+
+.app-shots__track::-webkit-scrollbar {
+  display: none;
+}
+
+.app-shots__track:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.md-typeset .app-shots__slide {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.app-shots__slide a {
+  display: block;
+}
+
+.md-typeset .app-shots__slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.md-typeset .app-shots__slide figcaption {
+  max-width: none;
+  margin: 0;
+  padding: 10px 16px 12px;
+  color: var(--muted);
+  font: 0.8rem/1.5 var(--ui-font);
+  text-align: center;
+}
+
+.app-shots__arrow,
+.app-shots__dots {
+  display: none;
+}
+
+.app-shots.is-ready .app-shots__arrow {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  color: var(--fg);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.app-shots__arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app-shots__arrow--prev {
+  left: 12px;
+}
+
+.app-shots__arrow--next {
+  right: 12px;
+}
+
+.app-shots__arrow:hover {
+  background: var(--bg);
+}
+
+.app-shots__arrow:focus-visible,
+.app-shots__dots button:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.app-shots.is-ready .app-shots__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.app-shots__dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rule);
+  cursor: pointer;
+}
+
+.app-shots__dots button[aria-current="true"] {
+  background: var(--fg);
+}
+
+@media (max-width: 600px) {
+  .app-shots.is-ready .app-shots__arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-head__icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .md-typeset .app-head h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* The lightbox: the screenshot at up to the viewport's size, over a dimmed page. */
+.app-shots__modal {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  margin: 0;
+  padding: 24px 72px;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.app-shots__modal::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+html:has(.app-shots__modal[open]) {
+  overflow: hidden;
+}
+
+.app-shots__modal[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-shots__modal figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+
+.app-shots__modal img {
+  min-height: 0;
+  max-width: 100%;
+  max-height: calc(100vh - 96px);
+  object-fit: contain;
+}
+
+.app-shots__modal figcaption {
+  margin-top: 12px;
+  color: #e8e8e8;
+  font: 0.9rem/1.5 var(--ui-font);
+  text-align: center;
+}
+
+.app-shots.is-ready .app-shots__modal .app-shots__arrow {
+  position: fixed;
+  display: flex;
+}
+
+.app-shots__slide a {
+  cursor: zoom-in;
+}
+
+@media (max-width: 600px) {
+  .app-shots__modal {
+    padding: 16px;
+  }
+}
+
+.app-shots__modal:focus {
+  outline: none;
+}

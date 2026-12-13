@@ -9,7 +9,7 @@
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --title-font: "Forum", var(--serif);
-  --logo-font: "Source Serif 4", var(--serif);
+  --logo-font: "Forum", var(--serif);
   --caption-font: "Source Serif 4", var(--serif);
   --ui-font: "Source Sans 3", var(--sans);
   --mono-font: "Source Code Pro", var(--mono);
