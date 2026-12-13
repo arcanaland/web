@@ -1,2 +1,5 @@
 # Serve .well-known files
 /.well-known/*   /well-known/:splat   200
+
+# The footer's and home page's Meanings link. 302 so the target can move.
+/cards    https://decks.arcana.land/rider-waite-smith   302

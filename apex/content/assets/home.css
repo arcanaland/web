@@ -1,6 +1,12 @@
-/* The band runs flush under the header. */
+/* The top band runs flush under the header. */
 .md-container > .band.swirl {
   margin: 0;
+}
+
+/* Room between the list and the closing band.
+   Zensical zeroes the last child's bottom margin, so the gap lives here. */
+.md-container > .band.swirl.home-foot {
+  margin-top: 112px;
 }
 
 .md-content__inner.home {
@@ -41,9 +47,12 @@
   margin-top: 0.8em;
 }
 
+/* As wide as its longest row, not a fixed 520px, so the text in it is centred and not
+   just its rules. */
 .home-dests {
+  width: fit-content;
   max-width: 520px;
-  margin: 0 auto 40px;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
   display: grid;
@@ -104,6 +113,7 @@
 
 @media (max-width: 600px) {
   .home-dests {
+    width: auto;
     grid-template-columns: 1fr;
   }
 

@@ -54,6 +54,11 @@
   </div>
 {% endblock %}
 
+{#- The page is the network map, so the network footer would repeat it: a swirl closes it. -#}
+{% block footer %}
+  <div class="band swirl home-foot"><canvas aria-hidden="true"></canvas></div>
+{% endblock %}
+
 {% block scripts %}
   {{ super() }}
   <script src="{{ 'look/swirl.js' | url }}" defer></script>

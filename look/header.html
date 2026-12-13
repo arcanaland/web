@@ -12,14 +12,8 @@
     <ul class="md-header__sitenav">
       {% for item in nav.items %}
         {% set href = first_page(item) %}
-        {% set external = "://" in href %}
         <li>
-          <a href="{{ href | url }}"{% if item.active %} aria-current="true"{% endif %}>
-            {{- item.title -}}
-            {%- if external -%}
-              <svg class="md-header__ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg>
-            {%- endif -%}
-          </a>
+          <a href="{{ href | url }}"{% if item.active %} aria-current="true"{% endif %}>{{ item.title }}</a>
         </li>
       {% endfor %}
     </ul>
