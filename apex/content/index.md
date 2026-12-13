@@ -4,7 +4,17 @@ title: "Arcana Land"
 description: "Arcana Land provides open standards, tools and resources for exploring digital tarot decks and associated esoterica."
 heading: "Arcana Land"
 destinations:
-  - name: "Documentation"
+  - name: "Tarot Canvas"
+    line: "Explore and arrange tarot decks."
+    href: https://docs.arcana.land/tarot-canvas/
+    downloads:
+      - icon: flathub
+        href: https://flathub.org/en/apps/land.arcana.TarotCanvas
+        label: "Linux"
+      - icon: apple
+        href: https://github.com/arcanaland/tarot-canvas/releases/latest/download/tarot-canvas-macos-arm64.dmg
+        label: "macOS"
+  - name: "Docs"
     line: "Help and frequently asked questions."
     address: docs.arcana.land
     href: https://docs.arcana.land/

@@ -62,7 +62,7 @@
 
 .md-nav--primary > .md-nav__title {
   font-family: var(--logo-font);
-  font-weight: 600;
+  font-weight: 400;
   font-synthesis: none;
 }
 
@@ -75,8 +75,10 @@
 .md-header__wordmark {
   margin: 0 0.4rem;
   color: var(--fg);
-  font: 600 0.9rem/2.4rem var(--logo-font);
+  /* Forum has one weight and a small x-height so we make it bigger instead of bold */
+  font: 400 1rem/2.4rem var(--logo-font);
   font-synthesis: none;
+  -webkit-text-stroke: 0.005em currentColor;
   white-space: nowrap;
 }
 
@@ -98,9 +100,14 @@
   display: flex;
 }
 
+/* The wordmark and the links are each centred in the header's height, so their baselines
+   differ by the gap between (ascent - descent) x size of the two fonts (Forum:
+   0.856 - 0.248, at 1rem; Source Sans 3: 1.024 - 0.400, at 0.72rem). Half of that gap
+   lowers the links onto the wordmark's baseline; padding in a centred box moves it by half. */
 .md-header__sitenav a {
   display: flex;
   align-items: center;
+  padding-top: calc(0.608 * 1rem - 0.624 * 0.72rem);
   color: var(--muted);
   font: 500 0.72rem var(--ui-font);
   white-space: nowrap;
@@ -115,18 +122,6 @@
 .md-header__sitenav a[aria-current] {
   color: var(--fg);
   box-shadow: inset 0 -2px 0 var(--fg);
-}
-
-.md-header__ext {
-  width: 0.55rem;
-  height: 0.55rem;
-  margin-left: 0.15rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.7;
 }
 
 /* Below this the drawer carries the same links. */

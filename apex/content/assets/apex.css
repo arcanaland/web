@@ -1,0 +1,7 @@
+/* Apex-only rules for the Zensical pages. */
+
+.md-content__inner:has(> .md-post--excerpt) {
+  max-width: 40rem;
+  margin-right: auto;
+  margin-left: auto;
+}

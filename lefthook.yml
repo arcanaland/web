@@ -16,3 +16,5 @@ built:
   jobs:
     - name: apex
       run: scripts/no-clankertext apex/site
+    - name: docs
+      run: scripts/no-clankertext docs/site

@@ -20,7 +20,7 @@ footer.net .wrap {
 
 footer.net .logo {
   color: var(--fg);
-  font: 600 18px var(--logo-font);
+  font: 400 21px var(--logo-font);
   font-synthesis: none;
   text-decoration: none;
   white-space: nowrap;

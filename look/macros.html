@@ -1,0 +1,18 @@
+{#- Macros shared by the Zensical sites' templates. -#}
+
+{#- Prose that needs to be human written -#}
+{% macro slot(value, what) -%}
+  {%- if value -%}{{ value }}{%- else -%}<clanker{{ '' }}text>{{ what }}</clanker{{ '' }}text>{%- endif -%}
+{%- endmacro %}
+
+{#- An app's download links -#}
+{% macro downloads(items, class) -%}
+  <div class="{{ class }}">
+    {%- for d in items %}
+      <a href="{{ d.href }}">
+        <span class="dl-icon" aria-hidden="true">{% include ".icons/simple/" ~ d.icon ~ ".svg" %}</span>
+        <span>{{ slot(d.label, "a download link's label") }}</span>
+      </a>
+    {%- endfor %}
+  </div>
+{%- endmacro %}

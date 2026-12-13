@@ -1,0 +1,234 @@
+/* An app's page */
+
+/* Download buttons */
+.app-get {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.md-typeset .app-get a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 18px 0 14px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #000;
+  color: #fff;
+  font: 500 15px/1 var(--ui-font);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.md-typeset .app-get a:hover {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.md-typeset .app-get a:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.app-get .dl-icon {
+  pointer-events: none;
+  display: flex;
+  width: 20px;
+  height: 20px;
+}
+
+.app-get .dl-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* The app page's header */
+.md-typeset .app-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 24px;
+  row-gap: 20px;
+  margin: 0 0 32px;
+}
+
+.app-head__icon {
+  width: 112px;
+  height: 112px;
+}
+
+.md-typeset .app-head h1 {
+  margin: 0;
+  color: var(--fg);
+  font: 600 2.2rem/1.1 var(--ui-font);
+  letter-spacing: -0.01em;
+}
+
+/* An app page's headings are all sans, whatever the site sets for its other pages. */
+.md-typeset .app-page :is(h2, h3, h4, h5, h6) {
+  font-family: var(--ui-font);
+  font-weight: 600;
+}
+
+.md-typeset .app-head__summary {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font: 1.05rem/1.4 var(--ui-font);
+}
+
+.app-head .app-get {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 60em) {
+  .app-head .app-get {
+    grid-column: auto;
+    justify-content: flex-end;
+  }
+
+  .md-typeset .app-head {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+
+/* The carousel */
+.app-shots {
+  margin: 0 0 40px;
+}
+
+.app-shots__stage {
+  position: relative;
+}
+
+.app-shots__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 10px;
+  background: var(--ph);
+}
+
+.app-shots__track::-webkit-scrollbar {
+  display: none;
+}
+
+.app-shots__track:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.md-typeset .app-shots__slide {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.app-shots__slide a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.md-typeset .app-shots__slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.md-typeset .app-shots__slide figcaption {
+  max-width: none;
+  margin: 0;
+  padding: 10px 16px 12px;
+  color: var(--muted);
+  font: 0.8rem/1.5 var(--ui-font);
+  text-align: center;
+}
+
+.app-shots__arrow,
+.app-shots__dots {
+  display: none;
+}
+
+.app-shots.is-ready .app-shots__arrow {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  color: var(--fg);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.app-shots__arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app-shots__arrow--prev {
+  left: 12px;
+}
+
+.app-shots__arrow--next {
+  right: 12px;
+}
+
+.app-shots__arrow:hover {
+  background: var(--bg);
+}
+
+.app-shots__arrow:focus-visible,
+.app-shots__dots button:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.app-shots.is-ready .app-shots__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.app-shots__dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rule);
+  cursor: pointer;
+}
+
+.app-shots__dots button[aria-current="true"] {
+  background: var(--fg);
+}
+
+@media (max-width: 600px) {
+  .app-shots.is-ready .app-shots__arrow {
+    display: none;
+  }
+
+  .app-head__icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .md-typeset .app-head h1 {
+    font-size: 1.8rem;
+  }
+}
