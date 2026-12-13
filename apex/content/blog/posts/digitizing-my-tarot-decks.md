@@ -103,7 +103,7 @@ Arcana Land's goal is to make open standards for digital tarot and to make tarot
 My hope is that other developers who wish to incorporate tarot into their own applications can use these file formats for tarot decks, spreads and card meanings.
 To that end, I created a Python library [arcana-tarot](https://pypi.org/project/arcana-tarot/) to read these files, which uses a backend C++ library [libarcana](https://github.com/arcanaland/libarcana). Feel free to kick the tires a bit, but do keep in mind that the API will be unstable before a full 1.0 release.
 
-Finally, I have plans for releasing the app on macOS and Windows, since I have a hunch that the Venn diagram of tarot enthusiasts and Linux users is quite small. So stay on the lookout for that one.
+Finally, I have plans for releasing the app on macOS and Windows, since I have a hunch that the Venn diagram of tarot enthusiasts and Linux users is quite small. So stay on the lookout for that one (update: the [macOS version](https://arcana.land/blog/tarot-canvas-for-macos/) is live!).
 
 
 
