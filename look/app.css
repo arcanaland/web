@@ -32,16 +32,20 @@
   outline-offset: 2px;
 }
 
-.app-get .dl-icon {
+/* .twemoji is the icon when a page's Markdown writes the button (:simple-apple:) */
+.md-typeset .app-get .dl-icon,
+.md-typeset .app-get .twemoji {
   pointer-events: none;
   display: flex;
   width: 20px;
   height: 20px;
 }
 
-.app-get .dl-icon svg {
+.md-typeset .app-get .dl-icon svg,
+.md-typeset .app-get .twemoji svg {
   width: 100%;
   height: 100%;
+  max-height: none;
   fill: currentColor;
 }
 
