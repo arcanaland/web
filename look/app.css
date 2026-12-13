@@ -1,8 +1,6 @@
-/* An app's page (docs' app.html): its download buttons (the `downloads` macro in
-   look/macros.html), its header and its screenshot carousel (look/carousel.js). The
-   lightbox is the theme's GLightbox. */
+/* An app's page */
 
-/* Download buttons: ink pills, as Flathub's and the stores' badges are, in both themes. */
+/* Download buttons */
 .app-get {
   display: flex;
   flex-wrap: wrap;
@@ -35,7 +33,7 @@
 }
 
 .app-get .dl-icon {
-  pointer-events: none; /* no tooltip from the icon's own <title> */
+  pointer-events: none;
   display: flex;
   width: 20px;
   height: 20px;
@@ -47,7 +45,7 @@
   fill: currentColor;
 }
 
-/* The app page's header: icon, name and summary, then the buttons. */
+/* The app page's header */
 .md-typeset .app-head {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -96,8 +94,7 @@
   }
 }
 
-/* The carousel: a scroll-snap track, so it scrolls and swipes without JS too. The arrows
-   and dots appear once carousel.js marks it ready. */
+/* The carousel */
 .app-shots {
   margin: 0 0 40px;
 }

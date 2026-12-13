@@ -75,11 +75,9 @@
 .md-header__wordmark {
   margin: 0 0.4rem;
   color: var(--fg);
-  /* Forum has one weight and a small x-height (0.420 em against Source Serif's 0.475), so
-     it is set larger rather than bolder. */
+  /* Forum has one weight and a small x-height so we make it bigger instead of bold */
   font: 400 1rem/2.4rem var(--logo-font);
   font-synthesis: none;
-  /* A hairline stroke in the text's own colour stands in for the bold Forum lacks. */
   -webkit-text-stroke: 0.005em currentColor;
   white-space: nowrap;
 }

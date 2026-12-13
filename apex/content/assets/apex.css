@@ -1,9 +1,5 @@
-/* Apex-only rules for the Zensical pages, loaded on every apex page. */
+/* Apex-only rules for the Zensical pages. */
 
-/* The News index (and its later pages): one centred reading column, like the home page.
-   Its front matter hides both side columns; this narrows what's left. Matched by its
-   excerpts because Zensical gives the page no class of its own. Posts keep the theme's
-   layout. */
 .md-content__inner:has(> .md-post--excerpt) {
   max-width: 40rem;
   margin-right: auto;

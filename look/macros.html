@@ -1,17 +1,11 @@
-{#- Macros shared by the Zensical sites' templates. Import with
-      {% from "partials/macros.html" import slot, downloads %}
-    scripts/look copies this file into each site's overrides/partials/. -#}
+{#- Macros shared by the Zensical sites' templates. -#}
 
-{#- A string a visitor reads: `value` if the page gives one, else the marker, which fails
-    the build's `built` check (lefthook.yml). `what` says what the slot is for. -#}
+{#- Prose that needs to be human written -#}
 {% macro slot(value, what) -%}
   {%- if value -%}{{ value }}{%- else -%}<clanker{{ '' }}text>{{ what }}</clanker{{ '' }}text>{%- endif -%}
 {%- endmacro %}
 
-{#- An app's download links, from front matter: a list of {icon, href, label}, `icon`
-    being a Zensical simple-icons name (flathub, apple, ...). `class` is the wrapper's
-    class; each site styles `.<class> a` and `.dl-icon` itself (look/app.css for docs'
-    buttons, apex/content/assets/home.css for the home page's row). -#}
+{#- An app's download links -#}
 {% macro downloads(items, class) -%}
   <div class="{{ class }}">
     {%- for d in items %}

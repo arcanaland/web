@@ -7,7 +7,6 @@ destinations:
   - name: "Tarot Canvas"
     line: "Explore and arrange tarot decks."
     href: https://docs.arcana.land/tarot-canvas/
-    # The same links as docs/content/tarot-canvas/index.md: change both.
     downloads:
       - icon: flathub
         href: https://flathub.org/en/apps/land.arcana.TarotCanvas

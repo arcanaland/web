@@ -1,6 +1,4 @@
-/* Docs-only heading type: the page's title (h1) in sans, the headings under it in serif.
-   look/zensical.css, shared with the apex, sets h1 and h2 in Forum and leaves h3 down in
-   the theme's sans. App pages override all of these to sans (look/app.css). */
+/* Docs-only heading type */
 .md-typeset h1 {
   font-family: var(--ui-font);
   font-weight: 600;

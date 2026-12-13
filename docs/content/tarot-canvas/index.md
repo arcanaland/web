@@ -5,8 +5,6 @@ summary: "Explore and arrange tarot decks"
 app_icon: look/tarot-canvas.svg
 hide:
   - toc
-# The same links as the Tarot Canvas row of apex/content/index.md: change both.
-# The .dmg name is tarot-canvas's release asset; renaming it there breaks this link.
 downloads:
   - icon: flathub
     href: https://flathub.org/en/apps/land.arcana.TarotCanvas
