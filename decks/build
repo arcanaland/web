@@ -78,7 +78,7 @@ def main() -> None:
 
     out = HERE / "site"
     shutil.rmtree(out, ignore_errors=True)
-    command = ["uv", "run", "--frozen", "--no-dev", "cardstock", "build"]
+    command = ["uv", "run", "--frozen", "--no-dev", "cardstock", "build", "--strict"]
     paths = {"--input": records, "--art": art, "--look": HERE.parent / "look", "--out": out}
 
     for flag, path in paths.items():
