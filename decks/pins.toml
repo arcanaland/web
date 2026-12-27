@@ -1,7 +1,7 @@
 # What decks.arcana.land is built from. Changing a pin here is how the site is updated.
 
 [cardstock]
-commit = "5a4d4f1f97d6ccf67d2bacf2b991458c6bb916a0"
+commit = "9ad51e8e4dbe15b84411cc086c9e610f25438bf9"
 
 [reference-decks]
 commit = "d759b6eb33744370909ae0367be62a4704b0181d"
