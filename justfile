@@ -23,6 +23,10 @@ docs *args:
     ../scripts/look docs
     uv run --with-requirements requirements.txt zensical {{args}}
 
+# Build decks.arcana.land from its pins into decks/site/
+decks:
+    decks/build
+
 # Regenerate card icons for every site with a card-icons.toml
 card-icons:
     scripts/card-icons

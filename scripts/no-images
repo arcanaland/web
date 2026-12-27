@@ -1,0 +1,9 @@
+#!/bin/sh
+# Fail if git tracks an image under the given directory. Card art is fetched, never committed.
+set -eu
+[ "$#" -eq 1 ] || { echo "usage: scripts/no-images <dir>" >&2; exit 2; }
+images=$(git ls-files -- "$1" | grep -iE '\.(png|jpe?g|webp|avif|gif|svg|tarotdeck)$' || true)
+[ -z "$images" ] && exit 0
+echo "$images"
+echo "images are tracked under $1" >&2
+exit 1
