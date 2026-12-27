@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Fetch the inputs named in pins.toml into .cache/, then render them into site/."""
+
+import hashlib
+import shutil
+import subprocess
+import tarfile
+import tempfile
+import tomllib
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CACHE = HERE / ".cache"
+GITHUB = "https://github.com/arcanaland"
+
+
+def checkout(repo: str, commit: str) -> Path:
+    """A checkout of one commit, without its history."""
+    kept = CACHE / f"{repo}-{commit}"
+
+    if not kept.is_dir():
+        # Renamed into place, so an interrupted fetch leaves nothing that looks complete
+        with tempfile.TemporaryDirectory(dir=CACHE) as tmp:
+            work = Path(tmp) / repo
+
+            def git(*args: str) -> None:
+                subprocess.run(["git", "-C", work, *args], check=True)
+
+            subprocess.run(["git", "init", "--quiet", work], check=True)
+            git("fetch", "--quiet", "--depth=1", f"{GITHUB}/{repo}.git", commit)
+            git("-c", "advice.detachedHead=false", "checkout", "--quiet", "FETCH_HEAD")
+            work.rename(kept)
+
+    return kept
+
+
+def release(tag: str, sha256: str) -> Path:
+    """An extracted tuckbox release, with the tag in SOURCE and the tarball beside its records."""
+    name = f"tuckbox-{tag}"
+    kept = CACHE / f"{name}-{sha256}"
+
+    if not kept.is_dir():
+        with tempfile.TemporaryDirectory(dir=CACHE) as tmp:
+            tarball = Path(tmp) / f"{name}.tar.gz"
+            url = f"{GITHUB}/tuckbox/releases/download/{tag}/{tarball.name}"
+
+            with urllib.request.urlopen(url, timeout=60) as response:
+                tarball.write_bytes(response.read())
+
+            found = hashlib.sha256(tarball.read_bytes()).hexdigest()
+            if found != sha256:
+                raise SystemExit(f"{url}: sha256 is {found}, but pins.toml says {sha256}")
+
+            with tarfile.open(tarball) as archive:
+                archive.extractall(tmp, filter="data")
+
+            work = Path(tmp) / name
+            (work / "SOURCE").write_text(f"{tag}\n")
+            tarball.rename(work / tarball.name)
+            work.rename(kept)
+
+    return kept
+
+
+def main() -> None:
+    pins = tomllib.loads((HERE / "pins.toml").read_text())
+    CACHE.mkdir(exist_ok=True)
+
+    with ThreadPoolExecutor() as pool:
+        fetches = (
+            pool.submit(checkout, "cardstock", pins["cardstock"]["commit"]),
+            pool.submit(checkout, "reference-decks", pins["reference-decks"]["commit"]),
+            pool.submit(release, pins["tuckbox"]["release"], pins["tuckbox"]["sha256"]),
+        )
+        cardstock, art, records = (f.result() for f in fetches)
+
+    out = HERE / "site"
+    shutil.rmtree(out, ignore_errors=True)
+    command = ["uv", "run", "--frozen", "--no-dev", "cardstock", "build"]
+    paths = {"--input": records, "--art": art, "--look": HERE.parent / "look", "--out": out}
+
+    for flag, path in paths.items():
+        command += [flag, path]
+
+    # cardstock reads its page copy from its own checkout
+    raise SystemExit(subprocess.run(command, cwd=cardstock).returncode)
+
+
+if __name__ == "__main__":
+    main()

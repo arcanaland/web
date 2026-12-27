@@ -1,0 +1,9 @@
+# The deck gallery (decks.arcana.land). Netlify base directory is "decks".
+[build]
+  publish = "site"
+  command = "lefthook run publishable --job decks --no-auto-install --no-tty && ./build && lefthook run built --job decks --no-auto-install --no-tty"
+  ignore = 'test "$CACHED_COMMIT_REF" != "$COMMIT_REF" && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../lefthook.yml ../scripts ../look'
+
+[build.environment]
+  # Netlify installs requirements.txt (uv, lefthook) with this Python.
+  PYTHON_VERSION = "3.13"

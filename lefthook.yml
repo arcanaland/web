@@ -11,6 +11,9 @@ publishable:
     - name: docs
       glob: ["docs/**", "look/**"]
       run: scripts/slop-guard {all_files} && scripts/no-clankertext {all_files}
+    - name: decks
+      glob: ["decks/**", "look/**"]
+      run: scripts/slop-guard {all_files} && scripts/no-clankertext {all_files} && scripts/no-images decks
 
 built:
   jobs:
@@ -18,3 +21,5 @@ built:
       run: scripts/no-clankertext apex/site
     - name: docs
       run: scripts/no-clankertext docs/site
+    - name: decks
+      run: scripts/no-clankertext decks/site
