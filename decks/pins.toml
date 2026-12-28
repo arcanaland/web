@@ -1,7 +1,7 @@
 # Sources decks.arcana.land is built from.
 
 [cardstock]
-commit = "10cdab537b03397b25768f87df2c8b1f73c30792"
+commit = "560be2c44163d05d1b3473e8c45b2a1298047a70"
 
 [reference-decks]
 commit = "d759b6eb33744370909ae0367be62a4704b0181d"

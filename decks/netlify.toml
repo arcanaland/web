@@ -7,3 +7,9 @@
 [build.environment]
   # Netlify installs requirements.txt (uv, lefthook) with this Python.
   PYTHON_VERSION = "3.13"
+
+# Art URLs have no content hash, so a corrected image can stay stale for this long.
+[[headers]]
+  for = "/_/art/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
