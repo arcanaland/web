@@ -1,11 +1,11 @@
 # Sources decks.arcana.land is built from.
 
 [cardstock]
-commit = "42e00d2d62def1a99e48d7df9543aa0983799d3a"
+commit = "a1360b2a6d6fa133730935a404ce1b64bde489b2"
 
 [reference-decks]
 commit = "d759b6eb33744370909ae0367be62a4704b0181d"
 
 [tuckbox]
-release = "2026-12-28"
-sha256 = "3d9f0a91fab1ed065cc5aa24f2a86ddeda7bc9dc35df5da1a60701710b13e8c1"
+release = "2026-12-28.2"
+sha256 = "sha256:1c146e0b3e34d4bf95e0bcc2ad5845adad836ef815d4f0888c3f6f9eaa957c4c"
