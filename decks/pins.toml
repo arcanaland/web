@@ -1,7 +1,7 @@
 # Sources decks.arcana.land is built from.
 
 [cardstock]
-commit = "a1360b2a6d6fa133730935a404ce1b64bde489b2"
+commit = "46ce9e6e6ad17d14160fbece4aece97c03e44aaf"
 
 [reference-decks]
 commit = "d759b6eb33744370909ae0367be62a4704b0181d"
@@ -9,3 +9,13 @@ commit = "d759b6eb33744370909ae0367be62a4704b0181d"
 [tuckbox]
 release = "2026-12-28.2"
 sha256 = "1c146e0b3e34d4bf95e0bcc2ad5845adad836ef815d4f0888c3f6f9eaa957c4c"
+
+[esoterica.mcelroy]
+release = "mcelroy/v1.2"
+file = "mcelroy-a-guide-to-tarot-card-meanings-2014.toml"
+sha256 = "5db0519a3d737a97ea4f1ce17e50ab082d340b94d1062d11c29aa1b5fbe5d60c"
+
+[esoterica.waite]
+release = "waite/v1.0"
+file = "waite-the-pictorial-key-to-the-tarot-1910.toml"
+sha256 = "382d8aa423d580da83117ba2ffc380916375f119f991d92c3dcc98fb05d6b59c"
