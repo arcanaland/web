@@ -8,4 +8,4 @@ commit = "d759b6eb33744370909ae0367be62a4704b0181d"
 
 [tuckbox]
 release = "2026-12-28.2"
-sha256 = "sha256:1c146e0b3e34d4bf95e0bcc2ad5845adad836ef815d4f0888c3f6f9eaa957c4c"
+sha256 = "1c146e0b3e34d4bf95e0bcc2ad5845adad836ef815d4f0888c3f6f9eaa957c4c"
