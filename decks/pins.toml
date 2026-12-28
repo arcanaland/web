@@ -1,11 +1,11 @@
-# What decks.arcana.land is built from. Changing a pin here is how the site is updated.
+# Sources decks.arcana.land is built from.
 
 [cardstock]
-commit = "9ad51e8e4dbe15b84411cc086c9e610f25438bf9"
+commit = "42e00d2d62def1a99e48d7df9543aa0983799d3a"
 
 [reference-decks]
 commit = "d759b6eb33744370909ae0367be62a4704b0181d"
 
 [tuckbox]
-release = "2026-12-27"
-sha256 = "f202f76fd150e8f3e9db46d63cf0274fd4f993f66b028125665b4aaac0913855"
+release = "2026-12-28"
+sha256 = "3d9f0a91fab1ed065cc5aa24f2a86ddeda7bc9dc35df5da1a60701710b13e8c1"
