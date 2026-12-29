@@ -124,10 +124,11 @@
   box-shadow: inset 0 -2px 0 var(--fg);
 }
 
-/* Below this the drawer carries the same links. */
+/* Below this the drawer carries the same links. The empty list stays, to push the buttons
+ * to the right. */
 @media screen and (max-width: 44.9375em) {
-  .md-header__sitenav {
-    visibility: hidden;
+  .md-header__sitenav li {
+    display: none;
   }
 }
 

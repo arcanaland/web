@@ -7,6 +7,9 @@
 # - fade thins the dots out to nothing.
 # - blank and bold list areas of the scan: blank leaves them out, bold thickens
 # - erase removes single dots after dithering.
+# - silhouette also writes the figure's solid outline, to keep other dots out of it.
+# - layers makes a fade up from the bottom edge instead of a card: height is in CSS pixels,
+#   density is the share of dots at the bottom, a higher curve thins out sooner.
 
 [strength]
 src = "T08-Strength.png" # from https://waitesmith.org/original-tarot-images/
@@ -18,3 +21,11 @@ blank = [[0, 925, 222, 100], [560, 870, 250, 130], [0, 700, 70, 100]] # the hill
 bold = [[60, 210, 168, 88], [60, 298, 85, 34]] # the lemniscate
 erase = [[49, 9], [12, 35], [12, 37]] # pesky bumps
 fade = { at = [0.35, 0.62], radius = [0.67, 0.95], core = 0.72, power = 4 }
+silhouette = true
+
+[floor]
+layers = [
+  { height = 480, density = 0.60, curve = 2.0, opacity = 0.35 },
+  { height = 300, density = 0.55, curve = 2.0, opacity = 0.25 },
+  { height = 170, density = 0.60, curve = 1.6, opacity = 0.20 },
+]
