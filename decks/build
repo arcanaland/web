@@ -116,7 +116,8 @@ def main() -> None:
         command += [flag, path]
 
     # cardstock reads its page copy from its own checkout
-    raise SystemExit(subprocess.run(command, cwd=cardstock).returncode)
+    subprocess.run(command, cwd=cardstock, check=True)
+    shutil.copy(HERE / "robots.txt", out)
 
 
 if __name__ == "__main__":
