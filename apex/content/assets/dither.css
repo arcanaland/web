@@ -61,6 +61,6 @@
 
 @media (max-width: 700px) {
   .md-content__inner.home:has(.dither-strength) {
-    padding-bottom: 670px;
+    padding-bottom: 710px;
   }
 }
