@@ -13,3 +13,10 @@
   for = "/_/art/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+# Netlify's own hostname would otherwise serve a second copy of the site.
+[[redirects]]
+  from = "https://arcanaland-decks.netlify.app/*"
+  to = "https://decks.arcana.land/:splat"
+  status = 301
+  force = true
