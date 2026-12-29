@@ -1,7 +1,36 @@
 /* Dithered card art */
 .dither {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none; /* its empty top covers the icon links */
+}
+
+.dither::before,
+.dither::after {
+  position: absolute;
+  bottom: 0;
   background: var(--fg);
+  content: "";
+}
+
+/* The figure */
+.dither::after {
+  inset: 0;
   mask: var(--dither) 0 0 / 100% 100% no-repeat;
+  opacity: 0.35;
+}
+
+/* The floor: a 24px tile repeated across the window, minus the figure's silhouette. It
+ * overhangs by a multiple of 24px so its dots stay on the figure's grid. */
+.dither::before {
+  --overhang: 2400px;
+  right: calc(-1 * var(--overhang));
+  left: calc(-1 * var(--overhang));
+  height: 480px;
+  mask:
+    url("dither/floor.webp") 0 100% / 24px 480px repeat-x,
+    var(--silhouette) var(--overhang) 100% / var(--width) var(--height) no-repeat;
+  mask-composite: subtract;
 }
 
 /* "A woman, over whose head there broods the same symbol of life which we
@@ -9,23 +38,29 @@
  */
 .dither-strength {
   --dither: url("dither/strength.webp");
-  width: 660px;
-  height: 690px;
-  margin: -68px 0 0 max(50% - 330px, -16px);
-  opacity: 0.35;
-  pointer-events: none; /* its empty top covers the icon links */
-}
-
-@media (max-width: 700px) {
-  .dither-strength {
-    margin-top: -20px;
-  }
+  --silhouette: url("dither/strength-silhouette.webp");
+  --width: 660px;
+  --height: 690px;
+  width: var(--width);
+  height: var(--height);
+  left: max(50% - 330px, 0px);
 }
 
 .md-container:has(.dither-strength) {
-  overflow-x: clip; /* on a phone the art is wider than the window */
+  overflow-x: clip; /* the art is wider than the window */
 }
 
+/* At least fill the window under the header (2.4rem), the swirl and its gap (1.5rem), so the
+ * floor is always at the bottom edge. The padding is the art's height less its overlap with
+ * the icon links. */
 .md-content__inner.home:has(.dither-strength) {
-  padding-bottom: 0;
+  position: relative;
+  min-height: calc(100vh - 3.9rem - clamp(96px, 17.6vw, 192px));
+  padding-bottom: 622px;
+}
+
+@media (max-width: 700px) {
+  .md-content__inner.home:has(.dither-strength) {
+    padding-bottom: 670px;
+  }
 }

@@ -5,8 +5,9 @@
 # ///
 """Regenerate <site>/content/assets/dither for every <site>/dither.toml
 
-Each entry makes NAME.webp, a one-bit mask whose dots are the ink. CSS paints it with the
-page's own colours.
+Each entry makes NAME.webp, a mask whose dots are the ink. CSS paints it with the page's
+own colours. An entry with `silhouette` also makes NAME-silhouette.webp, a solid mask of the
+figure's outline. An entry with `layers` has no source: it is a fade, one tile wide.
 """
 
 import os
@@ -19,6 +20,7 @@ from PIL import Image, ImageFilter
 
 CELL = 6  # pixels per dot in the file; CSS shows it at half size
 DOT = 4   # the rest of the cell is the gap
+PITCH = CELL // 2  # CSS pixels per dot
 SUPER = 8  # samples per cell, each way, before averaging
 
 root = Path(__file__).resolve().parent.parent
@@ -73,10 +75,56 @@ def floyd_steinberg(tone):
     return out
 
 
-def save(dots, dst):
+def grow(a, n):
+    for _ in range(n):
+        p = np.pad(a, 1)
+        a = p[1:-1, 1:-1] | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]
+    return a
+
+
+def silhouette(dots, gap=4):
+    """Everything a flood from the top and sides can't reach, with holes up to `gap` closed."""
+    m = gap + 1
+    wall = grow(np.pad(dots, m), gap)
+    wall[-m:] = True  # the figure runs off the bottom edge
+    flood = np.zeros_like(wall)
+    flood[0] = True
+    flood[:-m, [0, -1]] = True
+    while True:
+        wider = flood | (grow(flood, 1) & ~wall)
+        if (wider == flood).all():
+            break
+        flood = wider
+    return ~grow(flood, gap - 1)[m:-m, m:-m]
+
+
+def bayer():
+    """The 8x8 ordered-dither thresholds, in 0..1."""
+    m = np.zeros((1, 1))
+    for _ in range(3):
+        m = np.block([[4 * m, 4 * m + 2], [4 * m + 3, 4 * m + 1]])
+    return (m + 0.5) / 64
+
+
+def floor(layers):
+    """Opacity per dot of layers that stand on the bottom edge and thin out upwards.
+
+    The tone only varies by row, so eight columns repeat seamlessly."""
+    rows = [-(-layer["height"] // PITCH) for layer in layers]
+    clear = np.ones((max(rows), 8))
+    for layer, h in zip(layers, rows):
+        up = (np.arange(h)[::-1] + 0.5) * PITCH / layer["height"]
+        tone = layer["density"] * np.clip(1 - up, 0, 1) ** layer["curve"]
+        on = tone[:, None] > np.resize(bayer(), (h, 8))
+        clear[-h:] *= 1 - layer["opacity"] * on
+    return 1 - clear
+
+
+def save(dots, dst, dot=DOT):
+    """`dots` holds one opacity per cell, 0..1."""
     cell = np.zeros((CELL, CELL), np.uint8)
-    cell[:DOT, :DOT] = 255
-    alpha = np.kron(dots.astype(np.uint8), cell)
+    cell[:dot, :dot] = 1
+    alpha = np.kron(np.round(dots * 255).astype(np.uint8), cell)
     img = Image.new("LA", (alpha.shape[1], alpha.shape[0]))
     img.putalpha(Image.fromarray(alpha))
     img.convert("RGBA").save(dst, lossless=True, quality=100, method=6)
@@ -88,6 +136,11 @@ def regenerate(manifest):
     out.mkdir(parents=True, exist_ok=True)
     wanted = set()
     for name, spec in tomllib.loads(manifest.read_text()).items():
+        dst = out / f"{name}.webp"
+        wanted.add(dst)
+        if "layers" in spec:
+            save(floor(spec["layers"]), dst)
+            continue
         src = scans / spec["src"]
         if not src.is_file():
             sys.exit(f"dither: {name}: no source at {src}")
@@ -117,9 +170,11 @@ def regenerate(manifest):
         dots = floyd_steinberg((1 - paper) * fade * inside)
         for col, row in spec.get("erase", []):
             dots[row, col] = False
-        dst = out / f"{name}.webp"
         save(dots, dst)
-        wanted.add(dst)
+        if spec.get("silhouette"):
+            dst = out / f"{name}-silhouette.webp"
+            save(silhouette(dots), dst, CELL)
+            wanted.add(dst)
     for stale in out.glob("*.webp"):
         if stale not in wanted:
             stale.unlink()
