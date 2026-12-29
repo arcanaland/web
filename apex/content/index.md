@@ -30,6 +30,16 @@ destinations:
     line: "Help and frequently asked questions."
     address: docs.arcana.land
     href: https://docs.arcana.land/
+external:
+  - icon: github
+    href: https://github.com/arcanaland
+    label: "GitHub"
+  - icon: instagram
+    href: https://www.instagram.com/arcanaland/
+    label: "Instagram"
+  - icon: doi
+    href: https://doi.org/10.5281/zenodo.25697163
+    label: "DOI"
 ---
 
 We provide open standards, tools and resources for digital tarot decks and associated esoterica.
