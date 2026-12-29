@@ -30,3 +30,7 @@ decks:
 # Regenerate card icons for every site with a card-icons.toml
 card-icons:
     scripts/card-icons
+
+# Regenerate dithered card art for every site with a dither.toml
+dither:
+    scripts/dither

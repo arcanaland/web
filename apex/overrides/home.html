@@ -10,6 +10,9 @@
   {{ super() }}
   <link rel="stylesheet" href="{{ 'look/swirl.css' | url }}">
   <link rel="stylesheet" href="{{ 'assets/home.css' | url }}">
+  {% if page.meta.art %}
+    <link rel="stylesheet" href="{{ 'assets/dither.css' | url }}">
+  {% endif %}
 {% endblock %}
 
 {% block hero %}
@@ -63,13 +66,14 @@
           {% endfor %}
         </ul>
       {% endif %}
+      {% if page.meta.art %}
+        <div class="dither dither-{{ page.meta.art }}" aria-hidden="true"></div>
+      {% endif %}
     </article>
   </div>
 {% endblock %}
 
-{% block footer %}
-  <div class="band swirl home-foot"><canvas aria-hidden="true"></canvas></div>
-{% endblock %}
+{% block footer %}{% endblock %}
 
 {% block scripts %}
   {{ super() }}

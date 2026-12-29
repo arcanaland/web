@@ -1,0 +1,31 @@
+/* Dithered card art */
+.dither {
+  background: var(--fg);
+  mask: var(--dither) 0 0 / 100% 100% no-repeat;
+}
+
+/* "A woman, over whose head there broods the same symbol of life which we
+ *  have seen in the card of the Hierophant, is closing the jaws of a lion."
+ */
+.dither-strength {
+  --dither: url("dither/strength.webp");
+  width: 660px;
+  height: 690px;
+  margin: -68px 0 0 max(50% - 330px, -16px);
+  opacity: 0.35;
+  pointer-events: none; /* its empty top covers the icon links */
+}
+
+@media (max-width: 700px) {
+  .dither-strength {
+    margin-top: -20px;
+  }
+}
+
+.md-container:has(.dither-strength) {
+  overflow-x: clip; /* on a phone the art is wider than the window */
+}
+
+.md-content__inner.home:has(.dither-strength) {
+  padding-bottom: 0;
+}

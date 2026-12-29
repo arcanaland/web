@@ -1,0 +1,133 @@
+#!/usr/bin/env -S uv run --quiet --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["numpy", "pillow"]
+# ///
+"""Regenerate <site>/content/assets/dither for every <site>/dither.toml
+
+Each entry makes NAME.webp, a one-bit mask whose dots are the ink. CSS paints it with the
+page's own colours.
+"""
+
+import os
+import sys
+import tomllib
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageFilter
+
+CELL = 6  # pixels per dot in the file; CSS shows it at half size
+DOT = 4   # the rest of the cell is the gap
+SUPER = 8  # samples per cell, each way, before averaging
+
+root = Path(__file__).resolve().parent.parent
+scans = Path(os.environ.get("LINE_ART", root / "WIP" / "Waite-Smith-original-tarot-line-art"))
+
+
+def homography(dst, src):
+    """The eight coefficients PIL wants: output pixel -> input pixel."""
+    rows, rhs = [], []
+    for (x, y), (u, v) in zip(dst, src):
+        rows.append([x, y, 1, 0, 0, 0, -u * x, -u * y])
+        rows.append([0, 0, 0, x, y, 1, -v * x, -v * y])
+        rhs += [u, v]
+    return np.linalg.solve(np.array(rows, float), np.array(rhs, float))
+
+
+def average(img, w, h):
+    a = np.asarray(img, float) / 255
+    return a.reshape(h, SUPER, w, SUPER).mean(axis=(1, 3))
+
+
+def smooth(x):
+    x = np.clip(x, 0, 1)
+    return x * x * (3 - 2 * x)
+
+
+def falloff(spec, w, h):
+    """1 inside the ellipse `at`/`radius` (fractions of the output), easing to 0."""
+    y, x = np.mgrid[0:h, 0:w]
+    dx = ((x + 0.5) / w - spec["at"][0]) / spec["radius"][0]
+    dy = ((y + 0.5) / h - spec["at"][1]) / spec["radius"][1]
+    core = spec.get("core", 0.0)
+    power = spec.get("power", 2)  # 2 is an ellipse; higher squares it off
+    r = (abs(dx) ** power + abs(dy) ** power) ** (1 / power)
+    return 1 - smooth((r - core) / (1 - core))
+
+
+def floyd_steinberg(tone):
+    t = np.pad(tone, ((0, 1), (1, 1))).astype(float)
+    h, w = tone.shape
+    out = np.zeros((h, w), bool)
+    for y in range(h):
+        step = 1 if y % 2 == 0 else -1  # serpentine, so the error doesn't drift one way
+        for x in range(1, w + 1)[::step]:
+            on = t[y, x] >= 0.5
+            out[y, x - 1] = on
+            err = t[y, x] - on
+            t[y, x + step] += err * 7 / 16
+            t[y + 1, x - step] += err * 3 / 16
+            t[y + 1, x] += err * 5 / 16
+            t[y + 1, x + step] += err * 1 / 16
+    return out
+
+
+def save(dots, dst):
+    cell = np.zeros((CELL, CELL), np.uint8)
+    cell[:DOT, :DOT] = 255
+    alpha = np.kron(dots.astype(np.uint8), cell)
+    img = Image.new("LA", (alpha.shape[1], alpha.shape[0]))
+    img.putalpha(Image.fromarray(alpha))
+    img.convert("RGBA").save(dst, lossless=True, quality=100, method=6)
+    print(f"{dst.relative_to(root)}  {img.width // 2}x{img.height // 2}  {dst.stat().st_size // 1024}K")
+
+
+def regenerate(manifest):
+    out = manifest.parent / "content" / "assets" / "dither"
+    out.mkdir(parents=True, exist_ok=True)
+    wanted = set()
+    for name, spec in tomllib.loads(manifest.read_text()).items():
+        src = scans / spec["src"]
+        if not src.is_file():
+            sys.exit(f"dither: {name}: no source at {src}")
+        art = Image.open(src).convert("L")
+        for bx, by, bw, bh in spec.get("blank", []):
+            art.paste(255, (bx, by, bx + bw, by + bh))
+        for bx, by, bw, bh in spec.get("bold", []):
+            box = (bx, by, bx + bw, by + bh)
+            art.paste(art.crop(box).filter(ImageFilter.MinFilter(5)), box)
+        x, y, cw, ch = spec["crop"]
+        w = spec["columns"]
+        h = spec.get("rows") or round(w * ch / cw)
+        quad = spec.get("quad", [[0, 0], [1, 0], [1, 1], [0, 1]])
+        size = (w * SUPER, h * SUPER)
+        coeffs = homography(
+            [(px * size[0], py * size[1]) for px, py in quad],
+            [(x, y), (x + cw, y), (x + cw, y + ch), (x, y + ch)],
+        )
+        warp = lambda im: average(im.transform(size, Image.PERSPECTIVE, coeffs, Image.BICUBIC), w, h)
+        sheet = Image.new("L", art.size, 0)
+        sheet.paste(255, (x, y, x + cw, y + ch))
+        inside = warp(sheet)
+        lo, hi = spec.get("levels", [0.15, 0.85])
+        paper = np.clip((warp(art) - lo) / (hi - lo), 0, 1)
+
+        fade = falloff(spec["fade"], w, h) if "fade" in spec else 1.0
+        dots = floyd_steinberg((1 - paper) * fade * inside)
+        for col, row in spec.get("erase", []):
+            dots[row, col] = False
+        dst = out / f"{name}.webp"
+        save(dots, dst)
+        wanted.add(dst)
+    for stale in out.glob("*.webp"):
+        if stale not in wanted:
+            stale.unlink()
+            print(f"removed {stale.relative_to(root)}")
+
+
+manifests = sorted(root.glob("*/dither.toml"))
+if not manifests:
+    sys.exit("dither: no */dither.toml found")
+for manifest in manifests:
+    regenerate(manifest)
