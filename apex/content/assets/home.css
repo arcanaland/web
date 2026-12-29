@@ -182,3 +182,41 @@
     grid-column: 1;
   }
 }
+
+/* Icon links to our pages elsewhere. */
+.home-external {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-external li {
+  margin: 0;
+}
+
+.home-external a {
+  display: block;
+  padding: 11px;
+  color: var(--muted);
+}
+
+.home-external a:hover,
+.home-external a:focus-visible {
+  color: var(--fg);
+}
+
+.home-external a:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.home-external svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  pointer-events: none; /* the link's title is the tooltip */
+}
