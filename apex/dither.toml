@@ -4,6 +4,7 @@
 # - crop is [x, y, width, height] in the scan;
 # - columns/rows count dots.
 # - quad places the crop's corners in the output.
+# - tilt turns the art anticlockwise, in degrees; trim cuts rows off the bottom.
 # - fade thins the dots out to nothing.
 # - blank and bold list areas of the scan: blank leaves them out, bold thickens
 # - erase removes single dots after dithering.
@@ -17,10 +18,24 @@ crop = [36, 190, 740, 790]
 columns = 220
 rows = 230
 quad = [[0.02, 0.02], [1.04, -0.04], [1.07, 1.05], [0.00, 1.00]]
-blank = [[0, 925, 222, 100], [560, 870, 250, 130], [0, 700, 70, 100]] # the hill and the hind leg
+blank = [[0, 925, 222, 100], [560, 870, 250, 130], [0, 700, 70, 100], [601, 730, 180, 140]] # the hill, the hind leg and the back
 bold = [[60, 210, 168, 88], [60, 298, 85, 34]] # the lemniscate
-erase = [[49, 9], [12, 35], [12, 37]] # pesky bumps
+erase = [[49, 9], [12, 35], [12, 37], [96, 181], [97, 181], [101, 181]] # pesky bumps, and strays on the last row
 fade = { at = [0.35, 0.62], radius = [0.67, 0.95], core = 0.72, power = 4 }
+trim = 48
+silhouette = true
+
+[strength-tilt]
+src = "T08-Strength.png"
+crop = [36, 190, 740, 790]
+columns = 220
+rows = 230
+quad = [[0.08, -0.01], [1.10, -0.07], [1.13, 1.02], [0.06, 0.97]]
+blank = [[0, 925, 222, 100], [560, 870, 250, 130], [0, 700, 70, 100], [601, 730, 180, 140]]
+bold = [[60, 210, 168, 88], [60, 298, 85, 34]]
+fade = { at = [0.42, 0.62], radius = [0.72, 0.95], core = 0.72, power = 4 }
+tilt = 10
+trim = 64
 silhouette = true
 
 [floor]

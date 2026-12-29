@@ -1,7 +1,11 @@
 /* Dithered card art */
 .dither {
+  --width: 660px;
   position: absolute;
   bottom: 0;
+  left: max(50% - 330px, 0px);
+  width: var(--width);
+  height: var(--height);
   pointer-events: none; /* its empty top covers the icon links */
 }
 
@@ -36,31 +40,33 @@
 /* "A woman, over whose head there broods the same symbol of life which we
  *  have seen in the card of the Hierophant, is closing the jaws of a lion."
  */
-.dither-strength {
+.home:has(.dither-strength) {
   --dither: url("dither/strength.webp");
   --silhouette: url("dither/strength-silhouette.webp");
-  --width: 660px;
-  --height: 690px;
-  width: var(--width);
-  height: var(--height);
-  left: max(50% - 330px, 0px);
+  --height: 546px;
 }
 
-.md-container:has(.dither-strength) {
+.home:has(.dither-strength-tilt) {
+  --dither: url("dither/strength-tilt.webp");
+  --silhouette: url("dither/strength-tilt-silhouette.webp");
+  --height: 498px;
+}
+
+.md-container:has(.dither) {
   overflow-x: clip; /* the art is wider than the window */
 }
 
 /* At least fill the window under the header (2.4rem), the swirl and its gap (1.5rem), so the
  * floor is always at the bottom edge. The padding is the art's height less its overlap with
  * the icon links. */
-.md-content__inner.home:has(.dither-strength) {
+.md-content__inner.home:has(.dither) {
   position: relative;
   min-height: calc(100vh - 3.9rem - clamp(96px, 17.6vw, 192px));
-  padding-bottom: 622px;
+  padding-bottom: calc(var(--height) - 68px);
 }
 
 @media (max-width: 700px) {
-  .md-content__inner.home:has(.dither-strength) {
-    padding-bottom: 710px;
+  .md-content__inner.home:has(.dither) {
+    padding-bottom: calc(var(--height) + 20px);
   }
 }
