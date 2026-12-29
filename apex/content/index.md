@@ -3,6 +3,7 @@ template: home.html
 title: "Arcana Land"
 description: "Arcana Land provides open standards, tools and resources for exploring digital tarot decks and associated esoterica."
 heading: "Arcana Land"
+art: strength # delete the line for none
 destinations:
   - name: "Tarot Canvas"
     line: "Explore and arrange tarot decks."

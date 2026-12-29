@@ -1,0 +1,20 @@
+# Dithered card art created by `just dither`.
+#
+# args:
+# - crop is [x, y, width, height] in the scan;
+# - columns/rows count dots.
+# - quad places the crop's corners in the output.
+# - fade thins the dots out to nothing.
+# - blank and bold list areas of the scan: blank leaves them out, bold thickens
+# - erase removes single dots after dithering.
+
+[strength]
+src = "T08-Strength.png" # from https://waitesmith.org/original-tarot-images/
+crop = [36, 190, 740, 790]
+columns = 220
+rows = 230
+quad = [[0.02, 0.02], [1.04, -0.04], [1.07, 1.05], [0.00, 1.00]]
+blank = [[0, 925, 222, 100], [560, 870, 250, 130], [0, 700, 70, 100]] # the hill and the hind leg
+bold = [[60, 210, 168, 88], [60, 298, 85, 34]] # the lemniscate
+erase = [[49, 9], [12, 35], [12, 37]] # pesky bumps
+fade = { at = [0.35, 0.62], radius = [0.67, 0.95], core = 0.72, power = 4 }
