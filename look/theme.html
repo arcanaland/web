@@ -1,0 +1,45 @@
+{#- One light/dark choice for every *.arcana.land site, in a "theme" cookie ("light" or "dark")
+    that decks.arcana.land reads and writes too. Without one, the system decides.
+    Zensical keeps its own copy in localStorage, which is per hostname and is saved on every
+    load, chosen or not. So it is overwritten here, before Zensical reads it. -#}
+<script>
+  (() => {
+    const schemes = { light: "default", dark: "slate" };
+    const systemDark = matchMedia("(prefers-color-scheme: dark)");
+    const inputs = [...document.querySelectorAll("[data-md-component=palette] input")];
+    const scheme = input => input.getAttribute("data-md-color-scheme");
+    const wanted = () => {
+      const theme = /(?:^|; )theme=(light|dark)(?:;|$)/.exec(document.cookie)?.[1]
+        ?? (systemDark.matches ? "dark" : "light");
+      return inputs.find(input => scheme(input) === schemes[theme]);
+    };
+
+    const input = wanted();
+    const color = {};
+    for (const key of ["media", "scheme", "primary", "accent"])
+      color[key] = input.getAttribute(`data-md-color-${key}`);
+    __md_set("__palette", { index: inputs.indexOf(input), color });
+
+    let syncing = false;
+    for (const input of inputs)
+      input.addEventListener("change", () => {
+        if (syncing) return; // not the visitor's choice
+        const theme = scheme(input) === schemes.dark ? "dark" : "light";
+        // Local and preview hostnames can't set a cookie for arcana.land
+        const domain = /(^|\.)arcana\.land$/.test(location.hostname) ? "; domain=arcana.land" : "";
+        document.cookie = `theme=${theme}; path=/; max-age=31536000; samesite=lax${domain}`;
+      });
+
+    const sync = () => {
+      const input = wanted();
+      if (scheme(input) === scheme(document.body)) return;
+      syncing = true;
+      input.checked = true;
+      input.dispatchEvent(new Event("change"));
+      syncing = false;
+    };
+    systemDark.addEventListener("change", sync);
+    // The Back button can restore a page from before the choice was changed on another site
+    addEventListener("pageshow", event => { if (event.persisted) sync(); });
+  })();
+</script>
