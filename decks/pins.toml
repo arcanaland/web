@@ -8,7 +8,7 @@ commit = "d759b6eb33744370909ae0367be62a4704b0181d"
 
 [tuckbox]
 release = "2026-12-31"
-sha256 = "sha256:ea724b51ee5b221628794e32da15773da01d0233b24fbe8c3bfac9eadafffcf8"
+sha256 = "ea724b51ee5b221628794e32da15773da01d0233b24fbe8c3bfac9eadafffcf8"
 
 [esoterica.mcelroy]
 release = "mcelroy/v1.2"
