@@ -22,6 +22,13 @@ nav = [
 
 [project.extra]
 homepage = "https://arcana.land/" # where the wordmark links
+# The header's links, the same on every site (the apex's are its nav)
+sitenav = [
+  { title = "Decks", url = "https://decks.arcana.land/" },
+  { title = "Meanings", url = "https://arcana.land/cards" },
+  { title = "News", url = "https://arcana.land/blog/" },
+  { title = "Docs", url = ".", active = true },
+]
 
 [project.theme]
 custom_dir = "overrides"

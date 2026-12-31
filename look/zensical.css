@@ -5,6 +5,12 @@
   --md-code-font: "Source Code Pro";
 }
 
+/* Zensical raises this at 1600px and 2000px. Every rem follows it, so the header would
+   outgrow the decks site's, which is in px at this size. */
+html {
+  font-size: 125%;
+}
+
 [data-md-color-scheme="default"],
 [data-md-color-scheme="slate"] {
   --md-default-bg-color: var(--bg);
@@ -128,6 +134,42 @@
  * to the right. */
 @media screen and (max-width: 44.9375em) {
   .md-header__sitenav li {
+    display: none;
+  }
+}
+
+/* The menu button is last in the header, so the drawer opens from the right. These are
+   Zensical's own right-to-left rules, applied to left-to-right pages. */
+@media screen and (max-width: 76.234375em) {
+  [dir="ltr"] .md-sidebar--primary {
+    right: -12.1rem;
+    left: auto;
+  }
+
+  [dir="ltr"] [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+    transform: translateX(-12.5rem);
+  }
+}
+
+/* The decks site's icon size and spacing */
+.md-header__button[for="__drawer"] {
+  margin: 0 0 0 -0.3rem;
+}
+
+.md-header__button[for="__drawer"] svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* The header's links again, in a drawer whose own list is something else (look/nav.html) */
+.md-nav__sitenav {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 0.05rem solid var(--rule);
+}
+
+@media screen and (min-width: 45em) {
+  .md-nav__sitenav {
     display: none;
   }
 }

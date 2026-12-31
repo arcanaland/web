@@ -5,3 +5,10 @@
   margin-right: auto;
   margin-left: auto;
 }
+
+/* From here up the header shows every link, so the drawer has nothing to add. */
+@media screen and (min-width: 45em) {
+  .md-header__button[for="__drawer"] {
+    display: none;
+  }
+}
