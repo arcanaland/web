@@ -18,8 +18,8 @@ extra_javascript = ["look/card-peek.js"]
 nav = [
   { "Decks" = "https://decks.arcana.land/" },
   { "Meanings" = "https://arcana.land/cards" },
-  { "Docs" = "https://docs.arcana.land/" },
   { "News" = "blog/index.md" },
+  { "Docs" = "https://docs.arcana.land/" },
 ]
 
 [project.theme]
@@ -41,6 +41,9 @@ primary = "custom"
 accent = "custom"
 toggle.icon = "lucide/sun"
 toggle.name = "switch to dark mode"
+
+[project.plugins.search]
+enabled = false
 
 [project.plugins.blog]
 blog_dir = "blog"

@@ -3,14 +3,9 @@
 {%- endmacro %}
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
-    <label class="md-header__button md-icon" for="__drawer">
-      {% set icon = config.theme.icon.menu or "material/menu" %}
-      {% include ".icons/" ~ icon ~ ".svg" %}
-      <span class="md-visually-hidden">{{ lang.t('nav') }}</span>
-    </label>
     <a class="md-header__wordmark" href="{{ config.extra.homepage | d('.', true) | url }}">{{ config.site_name }}</a>
     <ul class="md-header__sitenav">
-      {% for item in nav.items %}
+      {% for item in config.extra.sitenav or nav.items %}
         {% set href = first_page(item) %}
         <li>
           <a href="{{ href | url }}"{% if item.active %} aria-current="true"{% endif %}>{{ item.title }}</a>
@@ -37,5 +32,10 @@
     {% if not config.theme.palette is mapping %}
       {% include "partials/javascripts/palette.html" %}
     {% endif %}
+    <label class="md-header__button md-icon" for="__drawer">
+      {% set icon = config.theme.icon.menu or "material/menu" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+      <span class="md-visually-hidden">{{ lang.t('nav') }}</span>
+    </label>
   </nav>
 </header>
