@@ -23,6 +23,8 @@
   --rule: #e5e5e5;
   --ph: #f1f1f1;
   --edge: rgba(0, 0, 0, .13);
+  --raised: #ffffff;
+  --shadow: rgba(0, 0, 0, .13);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,6 +35,8 @@
     --rule: #333333;
     --ph: #242424;
     --edge: rgba(255, 255, 255, .14);
+    --raised: #1f1f1f;
+    --shadow: rgba(0, 0, 0, .5);
   }
 }
 
@@ -44,4 +48,6 @@
   --rule: #333333;
   --ph: #242424;
   --edge: rgba(255, 255, 255, .14);
+  --raised: #1f1f1f;
+  --shadow: rgba(0, 0, 0, .5);
 }
