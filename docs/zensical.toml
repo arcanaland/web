@@ -20,6 +20,9 @@ nav = [
   { "Technical Concepts" = "concepts/index.md" },
 ]
 
+[project.extra]
+homepage = "https://arcana.land/" # where the wordmark links
+
 [project.theme]
 custom_dir = "overrides"
 font = false
