@@ -10,3 +10,5 @@ User-agent: CCBot
 User-agent: meta-externalagent
 User-agent: Bytespider
 Disallow: /
+
+Sitemap: https://decks.arcana.land/sitemap.xml
