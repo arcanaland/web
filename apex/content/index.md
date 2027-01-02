@@ -16,7 +16,7 @@ destinations:
         href: https://github.com/arcanaland/tarot-canvas/releases/latest/download/tarot-canvas-macos-arm64.dmg
         label: "macOS"
   - name: Decks
-    line: "Tarot deck video flip-throughs."
+    line: "Tarot deck videos and database."
     address: decks.arcana.land
     href: https://decks.arcana.land/
   - name: Meanings
