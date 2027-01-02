@@ -35,9 +35,9 @@ external:
   - icon: github
     href: https://github.com/arcanaland
     label: "GitHub"
-  - icon: instagram
-    href: https://www.instagram.com/arcanaland/
-    label: "Instagram"
+  - icon: youtube
+    href: https://www.youtube.com/@landarcana
+    label: "YouTube"
   - icon: doi
     href: https://doi.org/10.5281/zenodo.25697163
     label: "DOI"
