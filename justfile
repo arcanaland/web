@@ -27,6 +27,10 @@ docs *args:
 decks:
     decks/build
 
+# Bump cardstock and/or tuckbox
+bump *names:
+    scripts/bump {{names}}
+
 # Regenerate card icons for every site with a card-icons.toml
 card-icons:
     scripts/card-icons
