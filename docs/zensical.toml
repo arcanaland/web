@@ -34,7 +34,7 @@ sitenav = [
 custom_dir = "overrides"
 font = false
 logo = "assets/logo.svg"
-favicon = "assets/favicon.png"
+favicon = "look/favicon.svg"
 
 [[project.theme.palette]]
 scheme = "slate"

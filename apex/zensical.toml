@@ -24,7 +24,7 @@ nav = [
 
 [project.theme]
 logo = "assets/logo.svg"
-favicon = "assets/favicon.png"
+favicon = "look/favicon.svg"
 custom_dir = "overrides"
 font = false
 
