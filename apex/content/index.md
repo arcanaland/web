@@ -1,7 +1,7 @@
 ---
 template: home.html
 title: "Arcana Land"
-description: "Arcana Land provides open standards, tools and resources for exploring digital tarot decks and associated esoterica."
+description: "Arcana Land provides open standards, resources and applications for digital tarot decks and associated esoterica."
 heading: "Arcana Land"
 art: strength # delete the line for none
 destinations:
@@ -43,4 +43,4 @@ external:
     label: "DOI"
 ---
 
-We provide open standards, tools and resources for digital tarot decks and associated esoterica.
+Open standards, resources and applications for digital tarot decks and associated esoterica.
