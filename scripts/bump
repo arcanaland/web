@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Move decks/pins.toml to the latest cardstock and tuckbox, and open a pull request for it.
+
+usage: scripts/bump [cardstock] [tuckbox]    (both if not specified)
+"""
+
+import json
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PINS = "decks/pins.toml"
+BRANCH = "bump-decks"
+GITHUB = "https://github.com/arcanaland"
+
+
+def run(*args: str) -> None:
+    subprocess.run(args, cwd=ROOT, check=True)
+
+
+def read(*args: str) -> str:
+    return subprocess.run(args, cwd=ROOT, check=True, stdout=subprocess.PIPE, text=True).stdout
+
+
+def cardstock() -> dict[str, str]:
+    """The tip of main on GitHub, whatever the local checkout is on."""
+    found = read("git", "ls-remote", f"{GITHUB}/cardstock.git", "refs/heads/main")
+    if not found:
+        raise SystemExit("bump: cardstock has no main")
+    return {"commit": found.split()[0]}
+
+
+def tuckbox() -> dict[str, str]:
+    """The latest release, with the digest GitHub recorded for its tarball."""
+    fields = "tagName,assets"
+    latest = json.loads(read("gh", "release", "view", "-R", "arcanaland/tuckbox", "--json", fields))
+    tag = latest["tagName"]
+    for asset in latest["assets"]:
+        algorithm, _, digest = (asset["digest"] or "").partition(":")
+        if asset["name"] == f"tuckbox-{tag}.tar.gz" and algorithm == "sha256":
+            return {"release": tag, "sha256": digest}
+    raise SystemExit(f"bump: tuckbox {tag} has no tarball with a sha256")
+
+
+LATEST = {"cardstock": cardstock, "tuckbox": tuckbox}
+
+
+def refuse_to_lose_work() -> None:
+    """Stop if restarting the branch would drop anything but an old bump."""
+    if read("git", "status", "--porcelain", "--untracked-files=no"):
+        raise SystemExit("bump: commit or stash your changes first")
+
+    for ref in (f"refs/heads/{BRANCH}", f"refs/remotes/origin/{BRANCH}"):
+        if read("git", "for-each-ref", ref):
+            changed = read("git", "diff", "--name-only", f"origin/main...{ref}").split()
+            if set(changed) - {PINS}:
+                raise SystemExit(f"bump: {ref} changes more than {PINS}; delete it if it's finished")
+
+
+def main() -> None:
+    names = sys.argv[1:] or list(LATEST)
+    if unknown := set(names) - set(LATEST):
+        raise SystemExit(f"bump: can't bump {', '.join(sorted(unknown))}; only {', '.join(LATEST)}")
+
+    run("git", "fetch", "--quiet", "--prune", "origin")
+    text = read("git", "show", f"origin/main:{PINS}")
+    pins = tomllib.loads(text)
+
+    moved = []
+    for name in LATEST:
+        if name not in names:
+            continue
+        old, new = pins[name], LATEST[name]()
+        if old == new:
+            print(f"{name}: already at the latest")
+            continue
+        for key, value in new.items():
+            # A commit, tag or digest: replaced as text, which keeps the file's comments
+            text = text.replace(f'{key} = "{old[key]}"', f'{key} = "{value}"')
+        before, after = (pin.get("release") or pin["commit"] for pin in (old, new))
+        print(f"{name}: {GITHUB}/{name}/compare/{before}...{after}")
+        moved.append(name)
+
+    if not moved:
+        return
+
+    refuse_to_lose_work()
+    run("git", "switch", "--quiet", "--no-track", "-C", BRANCH, "origin/main")
+    (ROOT / PINS).write_text(text)
+
+    try:
+        run("decks/build")
+    except BaseException:
+        run("git", "restore", PINS)
+        print("bump: the site didn't build, so nothing was committed", file=sys.stderr)
+        raise
+
+    title = f"chore: bump {' + '.join(moved)}"
+    run("git", "commit", "--quiet", "-m", title, "--", PINS)
+    run("git", "push", "--quiet", "--force-with-lease", "--set-upstream", "origin", BRANCH)
+
+    query = ("--head", BRANCH, "--state", "open", "--json", "url", "--jq", ".[].url")
+    if url := read("gh", "pr", "list", *query).strip():
+        run("gh", "pr", "edit", url, "--title", title)
+    else:
+        run("gh", "pr", "create", "--head", BRANCH, "--base", "main", "--title", title, "--body", "")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except subprocess.CalledProcessError as error:
+        raise SystemExit(f"bump: {error.cmd[0]} failed") from None
