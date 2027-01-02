@@ -1,14 +1,14 @@
 # Sources decks.arcana.land is built from.
 
 [cardstock]
-commit = "8242a0a7ec592d749188a3e64396de24a841c845"
+commit = "b99069e1a89add9e8a0eeb6b0f1249d47aba8608"
 
 [reference-decks]
 commit = "d759b6eb33744370909ae0367be62a4704b0181d"
 
 [tuckbox]
-release = "2027-01-01.2"
-sha256 = "955fc1f7cf73ce7b560280233e78839e19ab8778c5dd081957a15bccf9656fa7"
+release = "2027-01-01.3"
+sha256 = "db7259db1cb9ce128a395205845d405ae35c121a6762bc1542a23f367ee5ac78"
 
 [esoterica.mcelroy]
 release = "mcelroy/v1.2"
